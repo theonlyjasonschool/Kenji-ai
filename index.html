@@ -31,7 +31,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #chd{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:14px;width:10px;height:10px;border-radius:50%;background:#ff1a1a;z-index:4}
 #ov{position:fixed;inset:0;z-index:7;background:rgba(0,0,0,.86);display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 120px;color:#fff;font-family:system-ui,sans-serif;overflow:auto;box-sizing:border-box}
 #ovx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px}
-#tabs{display:flex;gap:10px;margin-bottom:18px}
+#tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px}
 .ic{width:56px;height:56px;border-radius:50%;background:#1f1f1f;border:0;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;font:500 16px system-ui,sans-serif;flex:none}
 .ic svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tab.on{background:#4a0d0d}.tab.on svg{stroke:#ff1a1a}
@@ -65,6 +65,30 @@ a.ar{color:#fff;text-decoration:none}
 #pln{font:600 30px system-ui,sans-serif;word-break:break-word}#plr{color:#aaa;font-size:18px}
 #plp{height:6px;background:#2a2a2a;border-radius:3px;overflow:hidden}#plpb{display:block;height:100%;width:0;background:#ff1a1a}
 #plv{accent-color:#ff1a1a;width:100%}
+#tb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);width:min(92vw,600px);display:flex;gap:8px;align-items:center;z-index:30;background:#111;border-radius:30px;padding:6px 6px 6px 18px;box-sizing:border-box;border:1px solid rgba(255,26,26,.35)}
+#tbi{flex:1;background:transparent;border:0;color:#fff;font:18px system-ui,sans-serif;outline:0;min-width:0}
+#cap{position:fixed;top:calc(env(safe-area-inset-top,0px) + 66px);left:50%;transform:translateX(-50%);max-width:min(88vw,760px);z-index:25;background:rgba(0,0,0,.74);color:#fff;font:500 22px/1.35 system-ui,sans-serif;padding:10px 18px;border-radius:14px;text-align:center;pointer-events:none}
+#capb{left:14px;top:calc(env(safe-area-inset-top,0px) + 162px);bottom:auto}#capb svg{opacity:1}#capb.on{box-shadow:0 0 0 3px rgba(255,26,26,.4)}
+#wxb{left:14px;top:calc(env(safe-area-inset-top,0px) + 226px);bottom:auto}#wxb svg{opacity:1}
+#wx{position:fixed;inset:0;z-index:8;background:radial-gradient(120% 60% at 50% 0%,#2a0707,#000 70%);color:#fff;font-family:system-ui,sans-serif;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 120px;box-sizing:border-box}
+#wxx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px}
+#wxa{position:absolute;top:calc(env(safe-area-inset-top,0px) + 22px);left:18px;font:600 15px system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ff1a1a}
+.wk{max-width:640px;margin:0 auto}
+#wxh{text-align:center;padding:26px 0 16px}
+#wxc{font:500 22px system-ui,sans-serif}#wxt{font:200 96px/1 system-ui,sans-serif}#wxs{font-size:20px;margin-top:6px}#wxm{color:#aaa;margin-top:8px;font-size:15px}
+.wr{display:flex;align-items:center;gap:12px;padding:14px 8px;border-bottom:1px solid #1d1d1d;cursor:pointer}
+.wn{width:54px;font-weight:600}.we{font-size:26px;width:36px;text-align:center}.wt{width:92px;font-variant-numeric:tabular-nums}
+.wb{flex:1;display:flex;gap:2px;height:22px;align-items:stretch}.wb i{flex:1;border-radius:2px}
+.r-perfect{background:#43a047}.r-ok{background:#fbc02d}.r-bad{background:#e53935}
+.hr{display:flex;align-items:center;gap:10px;padding:8px 14px;font-size:15px;font-variant-numeric:tabular-nums;background:#0c0c0c}
+.hr .rt{flex:none;padding:3px 10px;border-radius:12px;font-size:13px;font-weight:600;color:#000}
+.lg{display:flex;gap:16px;justify-content:center;font-size:13px;color:#aaa;margin:10px 0}.lg b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.id{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 12px}.id label{font-size:12px;color:#aaa;display:flex;flex-direction:column;gap:4px}
+.id input{background:#1f1f1f;color:#fff;border:0;border-radius:10px;padding:10px;font:16px system-ui,sans-serif;width:100%;box-sizing:border-box}
+#atlb,#duetb,#uno3b{left:auto;right:14px;bottom:auto}
+#uno3b{top:calc(env(safe-area-inset-top,0px) + 240px)}
+#atlb{top:calc(env(safe-area-inset-top,0px) + 112px)}#duetb{top:calc(env(safe-area-inset-top,0px) + 176px)}
+#atlb svg,#duetb svg,#uno3b svg{stroke:#18e0ff;opacity:1}#atlb.on,#duetb.on{box-shadow:0 0 0 3px rgba(24,224,255,.4)}
 .sm{width:40px;height:40px}.sm svg{width:20px;height:20px}
 #ti{background:#1f1f1f;color:#fff;border:0;border-radius:12px;padding:12px;font:24px system-ui,sans-serif;color-scheme:dark}
 #ring{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;color:#ff1a1a;animation:pl 1s infinite}
@@ -72,8 +96,9 @@ a.ar{color:#fff;text-decoration:none}
 @keyframes pl{50%{background:#1c0000}}
 #uno{position:fixed;left:0;right:0;bottom:0;top:34%;z-index:6;background:rgba(0,0,0,.92);border-radius:24px 24px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 10px 104px;box-sizing:border-box;font-family:system-ui,sans-serif}
 #unox{position:absolute;top:8px;right:10px}
-#uopp{display:flex;align-items:center;height:64px}
-#uopp b{margin-left:14px;font:600 22px system-ui,sans-serif;color:#ff1a1a}
+#uopp{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;min-height:64px}
+.og{display:flex;align-items:center;padding:3px 10px;border-radius:12px}.og.turn{outline:2px solid currentColor}
+#uopp b{margin-left:14px;font:600 22px system-ui,sans-serif;color:inherit}
 #umid{display:flex;align-items:center;gap:22px}
 #ucol{width:22px;height:22px;border-radius:50%;border:2px solid #fff}
 #uhand{display:flex;gap:8px;overflow-x:auto;width:100%;padding:18px 6px 6px;min-height:124px;align-items:flex-end;justify-content:safe center;box-sizing:border-box}
@@ -94,6 +119,8 @@ a.ar{color:#fff;text-decoration:none}
 <body>
 <canvas id="c"></canvas>
 <div id="t"></div>
+<div id="tb" hidden><input id="tbi" placeholder="Type to Kenji" autocomplete="off"><button id="tbs" class="ic sm" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></svg></button></div>
+<div id="cap" hidden></div>
 <div id="chd" hidden></div>
 <video id="cam" autoplay playsinline muted hidden></video>
 <div id="ov" hidden>
@@ -102,6 +129,7 @@ a.ar{color:#fff;text-decoration:none}
 <button id="tab-alarms" class="ic tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M5 3L2 6M22 6l-3-3"/></svg></button>
 <button id="tab-timer" class="ic tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M9 2h6M12 14l3-3"/></svg></button>
 <button id="tab-stopwatch" class="ic tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6M19 5l1.5 1.5"/></svg></button>
+<button id="tab-set" class="ic tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
 <button id="tab-spotify" class="ic tab"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button>
 <button id="tab-home" class="ic tab"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg></button>
 </div>
@@ -113,6 +141,9 @@ a.ar{color:#fff;text-decoration:none}
 <div id="p-stopwatch" class="pane">
 <div class="rw"><svg viewBox="0 0 300 300"><circle class="trk" cx="150" cy="150" r="130"/><circle id="sr" class="prg" cx="150" cy="150" r="130"/></svg><div id="sd" class="dg s"></div></div>
 <div class="row"><button id="srs" class="ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8H8M8 1L8 7 4 4"/></svg></button><button id="sp" class="ic fab"><svg viewBox="0 0 24 24"><path id="spp"/></svg></button></div>
+</div>
+<div id="p-set" class="pane">
+<div class="hf"><input id="gk" type="password" placeholder="Gemini API key (kept on this device only)" autocomplete="off"><button id="gksave" class="ic fab" aria-label="Save"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" style="stroke:#000;stroke-width:2.6;fill:none"/></svg></button></div>
 </div>
 <div id="p-spotify" class="pane">
 <div id="spc" class="hf" hidden><input id="spuri" readonly aria-label="Redirect link"><input id="spid" placeholder="Spotify Client ID"><button id="spcon" class="ic fab" aria-label="Connect Spotify"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1" style="stroke:#000;stroke-width:2.2;fill:none"/></svg></button></div>
@@ -136,6 +167,20 @@ a.ar{color:#fff;text-decoration:none}
 <div id="upick" hidden><button class="cp" data-c="r"></button><button class="cp" data-c="y"></button><button class="cp" data-c="g"></button><button class="cp" data-c="b"></button></div>
 <div id="uwin" hidden><button id="urep" class="ic fab"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8H8M8 1L8 7 4 4" style="stroke:#000;stroke-width:2.4;fill:none"/></svg></button></div>
 </div>
+<div id="wx" hidden>
+<div id="wxa">Apollo</div>
+<button id="wxx" class="ic sm" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="wk">
+<div id="wxh"><div id="wxc"></div><div id="wxt"></div><div id="wxs"></div><div id="wxm"></div></div>
+<div class="lg"><span><b style="background:#43a047"></b>Perfect</span><span><b style="background:#fbc02d"></b>OK</span><span><b style="background:#e53935"></b>Bad</span></div>
+<div id="wxd"></div>
+<div class="id">
+<label>Min °C<input id="itmin" type="number"></label><label>Max °C<input id="itmax" type="number"></label><label>Max wind km/h<input id="iwind" type="number"></label>
+<label>Max rain %<input id="irain" type="number"></label><label>From hour<input id="ifrom" type="number"></label><label>To hour<input id="ito" type="number"></label>
+</div>
+<div style="text-align:center"><button id="idsave" class="chip">Save ideal conditions</button></div>
+</div>
+</div>
 <div id="pl" hidden>
 <button id="plx" class="ic sm" aria-label="Close player"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <div id="plm"><div id="pla"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
@@ -149,6 +194,11 @@ a.ar{color:#fff;text-decoration:none}
 <button id="camb" class="b s" aria-label="Camera"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 012-2h2l2-2h6l2 2h2a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><circle cx="12" cy="13" r="4"/></svg></button>
 <button id="selfb" class="b s" aria-label="Talk to yourself"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
 <button id="voib" class="b s" aria-label="Change voice"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></button>
+<button id="capb" class="b s" aria-label="Captions"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 10a2 2 0 100 4M17 10a2 2 0 100 4"/></svg></button>
+<button id="wxb" class="b s" aria-label="Weather"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/></svg></button>
+<button id="uno3b" class="b s" aria-label="Uno with Kenji and Atlas"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="8" height="12" rx="1.5" transform="rotate(-18 6 14)"/><rect x="8" y="4" width="8" height="12" rx="1.5"/><rect x="14" y="8" width="8" height="12" rx="1.5" transform="rotate(18 18 14)"/></svg></button>
+<button id="atlb" class="b s" aria-label="Atlas"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></button>
+<button id="duetb" class="b s" aria-label="Kenji and Atlas talk"><svg viewBox="0 0 24 24"><path d="M3 5h11v7H8l-3 3v-3H3zM10 14h11v6h-2v2l-3-2h-6z"/></svg></button>
 <button id="alb" class="b s" aria-label="Alarms"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M5 3L2 6M22 6l-3-3"/></svg></button>
 <button id="mic" class="b" aria-label="Microphone"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button>
 <script>
@@ -156,45 +206,62 @@ a.ar{color:#fff;text-decoration:none}
   const c=[];for(const v of['0.3.1','0.3.0','0.2.1'])for(const f of['samjs.min.js','samjs.js'])c.push('https://cdn.jsdelivr.net/npm/sam-js@'+v+'/dist/'+f);
   (function tryNext(){if(window.SamJs||!c.length)return;const s=document.createElement('script');s.src=c.shift();s.onload=()=>{if(!window.SamJs)tryNext()};s.onerror=tryNext;document.head.appendChild(s)})();
 })();
-const RED='#ff1a1a';
+let RED='#ff1a1a';
 // eye params: width, height, inner lid, outer lid, happy arch, right-eye scale, right-eye lift
 const L={happy:[1,1,0,0,1],excited:[1.1,1.2,0,0,.6],sad:[.95,.9,0,.55,0],angry:[1,.8,.6,.05,0],confused:[1,1,.1,0,0,.65,-.15],surprised:[.85,1.35,0,0,0],scared:[.7,1.3,0,.2,0],sleepy:[1,.9,.45,.45,0],suspicious:[1.1,.7,.35,.35,0],listening:[1.05,1.25,0,0,0],thinking:[1,.9,.2,0,0],neutral:[1,1,0,0,0]};
 const EM=Object.keys(L);
+const ACOL='#18e0ff',AT={on:false,show:0,emo:'neutral',cur:[1,1,0,0,0,1,0],blink:1,bt:1,lx:0,ly:0,tlx:0,tly:0,pulse:0};
 let es=1,ey=.5,tes=1,tey=.5,emo='neutral',cur=[1,1,0,0,0,1,0],blink=1,bt=1,lx=0,ly=0,tlx=0,tly=0,pulse=0;
 const c=document.getElementById('c'),x=c.getContext('2d');
 function resize(){const d=devicePixelRatio||1;c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',resize);resize();
-function draw(){
-  const W=innerWidth,H=innerHeight;x.fillStyle='#000';x.fillRect(0,0,W,H);
-  const b=Math.min(W,H*1.5)*es,pl=1+pulse*.3;
+function pair(W,H,yc,k,col,c,bl,lxx,lyy,pul,xc){
+  const b=Math.min(W,H*1.5)*k,pl=1+pul*.3;
   for(const side of [-1,1]){
-    const sc=side==1?cur[5]:1,ew=b*.1*cur[0]*sc,eh=b*.15*cur[1]*sc*blink*pl;
-    const cx=W/2+side*b*.22+lx*b*.05,cy=H*ey+(side==1?cur[6]*b*.15:0)+ly*b*.04;
-    x.fillStyle=RED;x.beginPath();x.roundRect(cx-ew,cy-eh,ew*2,eh*2,ew*.55);x.fill();
+    const sc=side==1?c[5]:1,ew=b*.1*c[0]*sc,eh=b*.15*c[1]*sc*bl*pl;
+    const cx=(xc==null?W/2:xc)+side*b*.22+lxx*b*.05,cy=H*yc+(side==1?c[6]*b*.15:0)+lyy*b*.04;
+    x.fillStyle=col;x.beginPath();x.roundRect(cx-ew,cy-eh,ew*2,eh*2,ew*.55);x.fill();
     x.fillStyle='#000';
     const dir=-side,ix=cx+dir*(ew+6),ox=cx-dir*(ew+6),top=cy-eh;
-    x.beginPath();x.moveTo(ox,top-6);x.lineTo(ix,top-6);x.lineTo(ix,top+2*eh*cur[2]);x.lineTo(ox,top+2*eh*cur[3]);x.fill();
-    if(cur[4]>.01){x.beginPath();x.arc(cx,cy+eh*(2-cur[4]*1.2),ew*1.25,0,7);x.fill()}
+    x.beginPath();x.moveTo(ox,top-6);x.lineTo(ix,top-6);x.lineTo(ix,top+2*eh*c[2]);x.lineTo(ox,top+2*eh*c[3]);x.fill();
+    if(c[4]>.01){x.beginPath();x.arc(cx,cy+eh*(2-c[4]*1.2),ew*1.25,0,7);x.fill()}
   }
+}
+function draw(){
+  const W=innerWidth,H=innerHeight;x.fillStyle='#000';x.fillRect(0,0,W,H);
+  const a=AT.show;
+  if(U&&U.three){
+    pair(W,H,ey,es,RED,cur,blink,lx,ly,pulse,W*.27);
+    if(a>.02)pair(W,H,ey,es*a,ACOL,AT.cur,AT.blink,AT.lx,AT.ly,AT.pulse,W*.73);
+    return;
+  }
+  pair(W,H,ey+(.27-ey)*a,es*(1-.42*a),RED,cur,blink,lx,ly,pulse);
+  if(a>.02)pair(W,H,.73,.58*a,ACOL,AT.cur,AT.blink,AT.lx,AT.ly,AT.pulse);
 }
 function frame(){
   const g=L[emo]||L.neutral;
   for(let i=0;i<7;i++){const t=g[i]??(i==5?1:0);cur[i]+=(t-cur[i])*.12}
+  const ga=L[AT.emo]||L.neutral;for(let i=0;i<7;i++){const t2=ga[i]??(i==5?1:0);AT.cur[i]+=(t2-AT.cur[i])*.12}
+  AT.blink+=(AT.bt-AT.blink)*.5;AT.lx+=(AT.tlx-AT.lx)*.15;AT.ly+=(AT.tly-AT.ly)*.15;AT.pulse*=.94;
+  AT.show+=((AT.on&&(!U||U.three)?1:0)-AT.show)*.1;
   blink+=(bt-blink)*.5;es+=(tes-es)*.12;ey+=(tey-ey)*.12;lx+=(tlx-lx)*.15;ly+=(tly-ly)*.15;pulse*=.94;
   draw();requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 (function nextBlink(){setTimeout(()=>{bt=.05;setTimeout(()=>{bt=1;nextBlink()},110)},2500+Math.random()*3000)})();
+(function atBlink(){setTimeout(()=>{AT.bt=.05;setTimeout(()=>{AT.bt=1;atBlink()},110)},2800+Math.random()*3200)})();
+setInterval(()=>{
+  if(AT.emo=='thinking'){AT.tlx=-.7;AT.tly=-.7}else if(AT.emo=='sad'){AT.tlx=0;AT.tly=.6}else if(AT.emo=='listening'){AT.tlx=-.5;AT.tly=-.4}
+  else{AT.tlx=Math.random()*1.4-.7;AT.tly=Math.random()-.5}
+},2400);
 setInterval(()=>{
   if(emo=='thinking'){tlx=.7;tly=-.7}else if(emo=='sad'){tlx=0;tly=.6}else if(emo=='listening'){tlx=0;tly=0}
   else{tlx=Math.random()*1.4-.7;tly=Math.random()-.5}
 },2200);
 
-// ---------- brain (Ollama) ----------
-const OLLAMA_URL='http://localhost:11434/api/generate';
-const OLLAMA_MODEL='qwen3.5'; // change to a vision model like 'llava' if using camera vision
-const WAKE=['kenji','kenjy','kengi','kenzi','kinji','kenchi','kanji','henji'];
-const SYS='You are Kenji, a friendly home voice assistant that replaces Alexa. Always speak and reply in English. Keep replies short (1-2 sentences). Reply ONLY with JSON, no markdown: {"say":"what you speak","emotion":"neutral|happy|sad|angry|confused|surprised|sleepy|excited|scared|suspicious","action":"none|timer|stopwatch|image|alarm|show|uno|look|spotify|spotify_now|home","arg":"..."}. Pick the emotion that fits your answer. timer: arg = seconds as a number, or pause|resume|cancel. stopwatch: arg = start|stop|reset. image: arg = Google image search query. alarm: arg = time as HH:MM in 24-hour format, add the word daily to repeat (for example 07:30 or 07:30 daily), or delete all. show: arg = timer|stopwatch|alarms|close, opens that screen. uno: arg = start|close (you can play Uno with the user on the touchscreen). look: arg = what to check; you can see the user through the camera when it is on. spotify: arg = what to find (song, artist, playlist or podcast); shows tappable Spotify results. spotify_now: use when asked what is playing on Spotify. home: arg = device name|on or device name|off, only for the listed smart home devices.';
+// ---------- brain ----------
+const WAKE=['kenji','kenjy','kengi','kenzi','kinji','kenchi','kanji','henji','atlas'];
+let SYS='You are Kenji, a friendly home voice assistant that replaces Alexa. Always speak and reply in English. Keep replies short (1-2 sentences). Reply ONLY with JSON, no markdown: {"say":"what you speak","emotion":"neutral|happy|sad|angry|confused|surprised|sleepy|excited|scared|suspicious","action":"none|timer|stopwatch|image|alarm|show|uno|look|spotify|spotify_now|home","arg":"..."}. Pick the emotion that fits your answer. timer: arg = seconds as a number, or pause|resume|cancel. stopwatch: arg = start|stop|reset. image: arg = Google image search query. alarm: arg = time as HH:MM in 24-hour format, add the word daily to repeat (for example 07:30 or 07:30 daily), or delete all. show: arg = timer|stopwatch|alarms|close, opens that screen. uno: arg = start|close (you can play Uno with the user on the touchscreen). look: arg = what to check; you can see the user through the camera when it is on. spotify: arg = what to find (song, artist, playlist or podcast); shows tappable Spotify results. spotify_now: use when asked what is playing on Spotify. home: arg = device name|on or device name|off, only for the listed smart home devices.';
 let chat=false,camS=null,hist=[],busy=false,cmd=false,quiet=0,sample=null,dict=null,wsr=null,want=false,ct=0;
 cu('sample').then(s=>sample=s).catch(()=>{});
 cu('dictation').then(d=>{dict=d;if(!d)return;
@@ -206,34 +273,47 @@ cu('dictation').then(d=>{dict=d;if(!d)return;
 }).catch(()=>{});
 
 function cu(n){return(window.claude&&typeof window.claude.use=='function')?window.claude.use(n).catch(()=>null):Promise.resolve(null)}
-async function ollama(p,imgs){
-  const body={model:OLLAMA_MODEL,prompt:p,stream:false,format:'json'};
-  if(imgs&&imgs.length){
-    const b64=await new Promise(res=>{
-      const r=new FileReader();
-      r.onload=()=>res(r.result.split(',')[1]);
-      r.readAsDataURL(imgs[0]);
-    });
-    body.images=[b64];
-  }
-  const r=await fetch(OLLAMA_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+async function pollinations(p){
+  const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:[{role:'user',content:p}]})});
   if(!r.ok)throw new Error('HTTP '+r.status);
-  const j=await r.json();return j.response;
+  const j=await r.json();return j.choices[0].message.content;
 }
 async function think(p,imgs){
   let last,sErr;
+  if(lsGet('kenji-gkey')){try{return await gemini(p,imgs&&imgs[0])}catch(e){last=sErr=e;console.warn('gemini failed',e)}}
   if(sample){try{const r=await sample(p,{modelTier:'quick',cache:false,...(imgs?{images:imgs}:{})});if(r&&r.text)return r.text}catch(e){last=sErr=e;console.warn('sample failed',e)}}
-  try{return await ollama(p,imgs)}catch(e){last=e;console.warn('ollama failed',e)}
+  if(imgs)throw last||new Error('no vision');
+  if(window.claude&&typeof window.claude.complete=='function'){try{return await window.claude.complete(p)}catch(e){last=e}}
+  try{return await pollinations(p)}catch(e){last=e}
   throw sErr||last||new Error('no brain');
 }
+async function gemini(p,blob){
+  const key=lsGet('kenji-gkey'),parts=[{text:p}];
+  if(blob){
+    const b64=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.readAsDataURL(blob)});
+    parts.unshift({inlineData:{mimeType:'image/jpeg',data:b64}});
+  }
+  let last;
+  for(const m of['gemini-flash-latest','gemini-2.5-flash']){
+    try{
+      const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{temperature:.8,maxOutputTokens:500}})});
+      const j=await r.json();if(!r.ok)throw j;
+      const t=((j.candidates||[])[0]||{}).content;const txt=t&&t.parts?t.parts.map(x=>x.text||'').join(''):'';
+      if(txt)return txt;throw new Error('empty');
+    }catch(e){last=e;if(e&&e.error&&(e.error.code==400||e.error.code==401||e.error.code==403))break}
+  }
+  throw last;
+}
 function brainMsg(e){
+  const ge=e&&e.error;
+  if(ge){if(ge.code==429)return 'Gemini is busy. Try again in a moment.';if(ge.code==400||ge.code==401||ge.code==403)return 'Gemini didn’t accept the key. Check it in settings.'}
   const c=e&&e.code;
   if(c=='not_granted')return 'I need your OK to use Claude. Tap allow when it asks.';
   if(c=='session_expired')return 'Please reload my page.';
   if(c=='rate_limited'||c=='queue_overflow')return 'Too many questions at once. Give me a moment.';
   if(c=='sampling_disabled'||c=='capability_disabled'||c=='capability_removed'||c=='not_declared')return 'Claude isn’t allowed on this page.';
   if(c=='refused'||c=='empty_completion'||c=='invalid_json')return 'I didn’t get an answer. Please ask again.';
-  if(!sample)return 'I can’t reach Ollama. Make sure Ollama is running with OLLAMA_ORIGINS allowed.';
+  if(!sample)return 'I can’t reach Claude here. Open me from the shared link.';
   return 'My brain is busy. Ask me again in a moment.';
 }
 function parse(t){
@@ -247,14 +327,16 @@ function partial(t){
 function heard(t){
   t=t.toLowerCase();
   if(ringing&&/\b(stop|dismiss|enough|quiet|off)\b/.test(t)){dismiss();return}
+  if(duetOn&&/\b(stop|quiet|enough|shut up)\b/.test(t)){duetStop();return}
   if(selfTalk&&/\b(stop|quiet|enough|shut up)\b/.test(t)){selfToggle();return}
   if(busy||Date.now()<quiet)return;
   if(/\bclose chat\b/.test(t)){if(chat){chat=false;$('chd').hidden=true;busy=true;emo='happy';speak('Okay, chat closed. Say Kenji when you need me.')}return}
   if(/\blet'?s chat\b|\blets chat\b|\blet us chat\b/.test(t)){chat=true;$('chd').hidden=false;busy=true;emo='excited';speak('Yay, let’s chat! What’s on your mind?');return}
   if(chat){if(t.trim().length>2)handle(t);return}
   if(cmd){if(t.trim().length>1)handle(t);return}
-  const w=WAKE.find(k=>t.includes(k));
+  const w=WAKE.filter(k=>t.includes(k)).sort((a,b)=>t.indexOf(a)-t.indexOf(b))[0];
   if(!w){if(emo=='listening')emo='neutral';return}
+  addr=(w=='atlas')?'a':'k';
   const rest=t.slice(t.indexOf(w)+w.length).replace(/^[\s,.!?]+/,'');
   if(rest.length>3)handle(rest);else listenNow();
 }
@@ -263,8 +345,15 @@ function listenNow(){
   ct=setTimeout(()=>{if(cmd&&!busy){cmd=false;emo='neutral'}},8000);
 }
 async function handle(q){
-  busy=true;cmd=false;emo='thinking';let say='';
+  let who=addr;addr='k';if(who!='a'&&/^\W*(hey |ok |okay )?atlas\b/.test(q))who='a';
+  curWho=who;busy=true;cmd=false;let say='';
+  if(who=='a'){AT.on=true;AT.emo='thinking';emo='listening'}else emo='thinking';
   try{
+    if(pendingMod){const r=await modAnswer(q);if(r!==null){emo='happy';speak(r);return}}
+    for(const f of EXT){const r=await f(q);if(r){emo='happy';speak(String(r));return}}
+    const ar=await atlasShortcut(q);if(ar){if(ar!==true)speak(ar);return}
+    const mr=await modShortcut(q);if(mr){emo='happy';speak(mr);return}
+    const ir=await infoShortcut(q);if(ir){speak(ir);return}
     if(/\b(show|open)\b.*\balarms?\b|\bmy alarms\b/.test(q)){openOv('alarms');emo='happy';speak(alarms.length?'Here are your alarms.':'You have no alarms.');return}
     const dv=devs.find(d=>q.includes(d.name.toLowerCase()));
     if(dv&&/\b(turn|switch|put)\b/.test(q)&&/\b(on|off)\b/.test(q)){const st=/\boff\b/.test(q)?'off':'on',ok=await homeCall(dv,st);emo='happy';speak(ok?'Okay, '+dv.name+' '+st+'.':'Tap the lightning button to send it.');return}
@@ -281,9 +370,9 @@ async function handle(q){
       if(/\b(volume down|quieter|softer|turn it down)\b/.test(q)){volUser=Math.max(.05,volUser-.15);$('plv').value=volUser*100;if(fullOn())spPl.setVolume(volUser);emo='neutral';speak('Quieter.');return}
       if(/\b(close|exit)\b.*\b(player|music)\b/.test(q)){aud.pause();if(fullOn())spPl.pause();$('pl').hidden=true;emo='happy';speak('Closed.');return}
     }
-    if(/\b(play|start)\b.*\buno\b/.test(q)){unoStart();emo='excited';speak('Let’s play Uno! I’ll deal.');return}
+    if(/\b(play|start)\b.*\buno\b/.test(q)){const t3=/\batlas\b|\bthree\b|\ball of us\b/.test(q);unoStart(t3);if(!t3){emo='excited';speak('Let’s play Uno! I’ll deal.')}return}
     if(/\b(close|quit|stop|end)\b.*\buno\b/.test(q)){unoClose();emo='happy';speak('Okay, that was fun!');return}
-    const base=SYS+(devs.length?' Smart home devices: '+devs.map(d=>d.name).join(', ')+'.':'')+(chat?' You are in a relaxed back-and-forth chat: be warm and chatty (2-3 sentences) and often ask a follow-up question.':'')+'\nNow: '+new Date().toString()+'\n'+hist.slice(-8).join('\n')+'\nUser: '+q;
+    const base=(who=='a'?SYS.replace('You are Kenji, a friendly','You are Atlas, a calm and thoughtful'):SYS)+(devs.length?' Smart home devices: '+devs.map(d=>d.name).join(', ')+'.':'')+(chat?' You are in a relaxed back-and-forth chat: be warm and chatty (2-3 sentences) and often ask a follow-up question.':'')+'\nNow: '+new Date().toString()+'\n'+hist.slice(-8).join('\n')+'\nUser: '+q;
     let o;
     if(/\b(look at|what do you see|what am i|how do i look|can you see|see me|holding|wearing|show you|in front of you)\b/.test(q)){
       o=camS?await vision(base):{say:'Tap the camera button first so I can see you.',emotion:'confused'};
@@ -291,7 +380,7 @@ async function handle(q){
     if(o&&o.action=='look'&&camS)o=await vision(base+'\nYou chose to look; answer now using the image.')||o;
     if(typeof o!='object'||!o)o={say:String(o)};
     say=String(o.say||'');hist.push('User: '+q,'Kenji: '+say);
-    emo=EM.includes(o.emotion)?o.emotion:'neutral';
+    emo=(o.emotion in L)?o.emotion:'neutral';
     say=(await act(o.action,o.arg))||say;
   }catch(e){console.warn('think failed',e);emo='sad';say=brainMsg(e)}
   speak(say);
@@ -301,6 +390,7 @@ function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}catch(e){}}
 loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 function pickVoice(){
   const en=voices.filter(v=>/^en/i.test(v.lang)),us=en.filter(v=>/en[-_]US/i.test(v.lang));
+  if(whoNow=='a'){const m=en.find(v=>/male|david|daniel|alex|mark|george|guy|fred|thomas/i.test(v.name)&&!/female/i.test(v.name));if(m)return m}
   return us.find(v=>/aria|jenny|ava|emma|joanna|salli|kendra|samantha|zira|google us english|natural|female/i.test(v.name))||us[0]||en[0]||null;
 }
 function unlockTTS(){
@@ -308,7 +398,7 @@ function unlockTTS(){
   try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}
 }
 ['pointerdown','click','keydown'].forEach(e=>addEventListener(e,unlockTTS,{once:true}));
-let forceSam=false,sam=null;
+let forceSam=false,sam=null,samA=null,curWho='k',whoNow='k',afterSpeech=null,addr='k',duetOn=false,AVOICE='robot';
 function babble(t,end){ // last resort: robot beeps so he is still audible
   try{
     ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
@@ -323,10 +413,10 @@ function speakSam(t,end){
   try{
     const S=window.SamJs&&(typeof window.SamJs=='function'?window.SamJs:window.SamJs.default);
     if(typeof S!='function')throw 0;
-    sam=sam||new S({speed:78,pitch:60,throat:120,mouth:130});
+    const smp=whoNow=='a'?(samA=samA||new S({speed:70,pitch:38,throat:160,mouth:100})):(sam=sam||new S({speed:78,pitch:60,throat:120,mouth:130}));
     ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
     const parts=(t.match(/[^.!?]+[.!?]*/g)||[t]).map(x=>x.trim()).filter(Boolean);
-    const bufs=parts.map(p=>{let a=sam.buf32?sam.buf32(p):null;if(!a){a=Float32Array.from(sam.buf8(p),v=>(v-128)/128)}return a});
+    const bufs=parts.map(p=>{let a=smp.buf32?smp.buf32(p):null;if(!a){a=Float32Array.from(smp.buf8(p),v=>(v-128)/128)}return a});
     let i=0;
     const next=()=>{
       if(i>=bufs.length){end();return}
@@ -341,8 +431,8 @@ let vSel='nova';try{vSel=localStorage.getItem('kenji-voice')||'nova'}catch(e){}
 if(!VL.includes(vSel))vSel='nova';
 let onlineBad=false,curStop=null;
 function stopSpeech(){try{curStop&&curStop()}catch(e){}curStop=null;try{speechSynthesis.cancel()}catch(e){}}
-function speakOnline(t,end,alive,fail,setStop){ // smooth neural voice (needs internet and a page that may load it)
-  const a=new Audio('https://text.pollinations.ai/'+encodeURIComponent(t.slice(0,300))+'?model=openai-audio&voice='+vSel);
+function speakOnline(t,end,alive,fail,setStop,vn){ // smooth neural voice (needs internet and a page that may load it)
+  const a=new Audio('https://text.pollinations.ai/'+encodeURIComponent(t.slice(0,300))+'?model=openai-audio&voice='+(vn||vSel));
   let started=false,over=false;
   const bad=()=>{if(over)return;over=true;try{a.pause()}catch(e){}if(started)end();else{onlineBad=true;fail()}};
   a.onplaying=()=>{started=true};
@@ -357,7 +447,7 @@ function speakOnline(t,end,alive,fail,setStop){ // smooth neural voice (needs in
 function speakNative(t,end,alive,setStop){
   if(forceSam||!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance=='undefined'){speakSam(t,end);return}
   loadVoices();
-  const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=1;u.pitch=1.05;
+  const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=1;u.pitch=whoNow=='a'?.75:1.05;
   const v=pickVoice();if(v)u.voice=v;
   let started=false,over=false;
   const fin=()=>{if(!over){over=true;end()}};
@@ -371,18 +461,22 @@ function speakNative(t,end,alive,setStop){
   try{speechSynthesis.cancel();speechSynthesis.resume()}catch(e){}
   setTimeout(()=>{try{speechSynthesis.speak(u)}catch(e){useSam()}},60);
 }
-function speak(t){
+function speak(t,w){
   if(!t){done();return}
-  stopSpeech();try{duck(true)}catch(e){}
+  const who=w||curWho;whoNow=who;
+  if(who=='a'){AT.emo=(emo=='thinking'||emo=='listening'||emo=='neutral')?'neutral':emo;emo='listening'}
+  else if(AT.on&&duetOn)AT.emo='listening';
+  stopSpeech();try{duck(true)}catch(e){}try{showCap((duetOn||who=='a'?(who=='a'?'Atlas: ':'Kenji: '):'')+t)}catch(e){}
   let f=false,stop=()=>{};
   const end=()=>{if(!f){f=true;curStop=null;done()}},alive=()=>!f,set=x=>{stop=x};
   curStop=()=>{f=true;stop()};
   const nat=()=>{if(alive())speakNative(t,end,alive,set)};
-  if(vSel=='robot')speakSam(t,end);
-  else if(vSel=='device'||onlineBad)nat();
-  else speakOnline(t,end,alive,nat,set);
+  const vn=who=='a'?AVOICE:vSel;
+  if(vn=='robot')speakSam(t,end);
+  else if(vn=='device'||onlineBad)nat();
+  else speakOnline(t,end,alive,nat,set,vn);
 }
-function done(){try{duck(false)}catch(e){}busy=false;cmd=false;quiet=Date.now()+900;emo='neutral';if(selfTalk){clearTimeout(selfT);selfT=setTimeout(selfLoop,15000)}}
+function done(){try{duck(false)}catch(e){}try{hideCap()}catch(e){}busy=false;cmd=false;quiet=Date.now()+900;emo='neutral';AT.emo='neutral';curWho='k';{const cb=afterSpeech;afterSpeech=null;if(cb)setTimeout(cb,350)}if(selfTalk){clearTimeout(selfT);selfT=setTimeout(selfLoop,15000)}}
 function announce(t){busy=true;emo='excited';speak(t)}
 
 // ---------- timer, stopwatch, alarms (Google-style screens) ----------
@@ -420,7 +514,7 @@ function paint(){
     if(sw>0||swRun){const b=document.createElement('span');b.textContent=fmtS(sw).slice(0,-3);T.append(b)}
     return;
   }
-  for(const p of ['timer','stopwatch','alarms','home','spotify']){$('p-'+p).classList.toggle('on',pane==p);$('tab-'+p).classList.toggle('on',pane==p)}
+  for(const p of ['timer','stopwatch','alarms','home','spotify','set']){$('p-'+p).classList.toggle('on',pane==p);$('tab-'+p).classList.toggle('on',pane==p)}
   $('td').textContent=tTot?fmtT(tLeft):'0:00';
   $('tr').style.strokeDashoffset=C*(1-(tTot?Math.max(0,tLeft)/tTot:0));
   $('tpp').setAttribute('d',tRun?PAUSE:PLAY);$('pre').hidden=!!tTot;$('tc').hidden=!tTot;
@@ -448,7 +542,7 @@ setInterval(()=>{
   for(const a of alarms)if(a.on&&a.h==d.getHours()&&a.m==d.getMinutes()&&a.last!=day){a.last=day;if(!a.rep)a.on=false;save();paintAlarms();ring(a)}
   paint();
 },100);
-for(const p of ['alarms','timer','stopwatch','home','spotify'])$('tab-'+p).onclick=()=>openOv(p);
+for(const p of ['alarms','timer','stopwatch','home','spotify','set'])$('tab-'+p).onclick=()=>openOv(p);
 $('ovx').onclick=closeOv;$('alb').onclick=()=>openOv('alarms');$('t').onclick=()=>openOv(tTot?'timer':'stopwatch');
 document.querySelectorAll('.chip[data-s]').forEach(b=>b.onclick=()=>tStart(+b.dataset.s));
 $('tadd').onclick=tAdd;$('tp').onclick=tToggle;$('trs').onclick=tReset;$('sp').onclick=swToggle;$('srs').onclick=swReset;$('rx').onclick=dismiss;
@@ -691,6 +785,35 @@ $('spcon').onclick=spLogin;
   if(spTokData())spSDK();else $('spc').hidden=false;
 })();
 
+// ---------- type to Kenji, captions, settings ----------
+function tbToggle(show){
+  const b=$('tb'),open=show===undefined?b.hidden:show;
+  b.hidden=!open;if(open)setTimeout(()=>$('tbi').focus(),50);else $('tbi').blur();
+}
+function tbSend(){
+  const v=$('tbi').value.trim();if(!v)return;
+  $('tbi').value='';tbToggle(false);stopSpeech();busy=false;handle(v.toLowerCase());
+}
+$('tbs').onclick=tbSend;
+$('tbi').addEventListener('keydown',e=>{if(e.key=='Enter')tbSend();if(e.key=='Escape')tbToggle(false)});
+addEventListener('keydown',e=>{if(e.key=='-'&&!/^(INPUT|TEXTAREA)$/.test((document.activeElement||{}).tagName||'')){e.preventDefault();tbToggle()}});
+let taps=[];
+addEventListener('pointerdown',e=>{
+  if(e.target.closest&&e.target.closest('button,a,input,#ov,#uno,#pl,#ring,#tb'))return;
+  const n=Date.now();taps=taps.filter(t=>n-t<700);taps.push(n);
+  if(taps.length>=3){taps=[];tbToggle()}
+});
+let capOn=lsGet('kenji-cap')=='1',capT=0;
+$('capb').classList.toggle('on',capOn);
+function showCap(t){if(!capOn)return;clearTimeout(capT);const c=$('cap');c.textContent=t;c.hidden=false}
+function hideCap(){clearTimeout(capT);capT=setTimeout(()=>{$('cap').hidden=true},1800)}
+$('capb').onclick=()=>{capOn=!capOn;lsSet('kenji-cap',capOn?'1':'0');$('capb').classList.toggle('on',capOn);if(!capOn)$('cap').hidden=true};
+$('gksave').onclick=()=>{
+  const v=$('gk').value.trim();$('gk').value='';
+  if(v){lsSet('kenji-gkey',v);quip('Okay, I’m using Gemini now.','happy',true)}
+  else{lsSet('kenji-gkey','');quip('Okay, Gemini is off.','neutral',true)}
+};
+
 // ---------- camera ----------
 async function camToggle(){
   const v=document.getElementById('cam'),b=document.getElementById('camb');
@@ -710,6 +833,8 @@ function snap(){
 async function vision(prompt){
   const b=await snap();
   if(!b)return{say:'I can’t see anything yet.',emotion:'confused'};
+  if(!sample&&!lsGet('kenji-gkey'))return{say:'I can’t use the camera in this view. Open me from the published link.',emotion:'sad'};
+  try{const l=await sample.limits();if(!l.images)return{say:'I can’t use the camera in this view.',emotion:'sad'}}catch(e){}
   return parse(await think(prompt+'\n(The attached image is your live camera view.)',[b]));
 }
 function quip(t,e,f){if(!f&&(busy||ringing))return;busy=true;emo=e;speak(t)}
@@ -758,12 +883,18 @@ function mkDeck(){const d=[];for(const c of COLS){d.push({c,v:'0'});for(let n=1;
 function drawC(n){const o=[];for(let i=0;i<n;i++){if(!U.deck.length){const t=U.disc.pop();U.deck=shuf(U.disc);U.disc=[t]}if(U.deck.length)o.push(U.deck.pop())}return o}
 const topC=()=>U.disc[U.disc.length-1];
 const can=c=>c.c=='w'||c.c==U.cur||c.v==topC().v;
-function unoStart(){
-  closeOv();U={deck:mkDeck(),disc:[],hand:[],ai:[],cur:'r',turn:'p',drew:false,over:false,pend:0};
-  U.hand=drawC(7);U.ai=drawC(7);
+const hnd=sd=>sd=='p'?U.hand:sd=='k'?U.ai:U.at;
+const nextOf=(sd,n)=>{const M=U.order.length,i=U.order.indexOf(sd);return U.order[(((i+U.dir*n)%M)+M)%M]};
+function sq(sd,t,e,f){if(sd=='a'){if(!f&&(busy||ringing))return;busy=true;emo=e;speak(t,'a')}else quip(t,e,f)}
+function unoStart(three){
+  three=three===true;
+  closeOv();U={deck:mkDeck(),disc:[],hand:[],ai:[],at:[],cur:'r',turn:'p',drew:false,over:false,pend:0,three,order:three?['p','k','a']:['p','k'],dir:1};
+  U.hand=drawC(7);U.ai=drawC(7);if(three)U.at=drawC(7);
   let f,bad;do{f=U.deck.pop();bad=f.c=='w'||isNaN(+f.v);if(bad)U.deck.unshift(f)}while(bad);
   U.disc.push(f);U.cur=f.c;tes=.45;tey=.16;
+  if(three&&!AT.on)atlasShow(true);
   document.getElementById('uno').hidden=false;document.getElementById('uwin').hidden=true;document.getElementById('upick').hidden=true;unoRender();
+  if(three){busy=true;emo='excited';afterSpeech=()=>{busy=true;emo='happy';speak('Excellent. I accept the challenge.','a')};speak('Let’s play Uno with Atlas! I’ll deal.','k')}
 }
 function unoClose(){document.getElementById('uno').hidden=true;U=null;tes=1;tey=.5}
 function mk(cl,t){const s=document.createElement('span');s.className=cl;s.textContent=t;return s}
@@ -775,15 +906,21 @@ function backEl(){const d=document.createElement('div');d.className='card back s
 function unoRender(){
   if(!U)return;
   const my=U.turn=='p'&&!U.over,op=document.getElementById('uopp');
-  op.textContent='';for(let i=0;i<Math.min(U.ai.length,12);i++)op.append(backEl());
-  const n=document.createElement('b');n.textContent=U.ai.length;op.append(n);
+  op.textContent='';
+  for(const sd of U.order){
+    if(sd=='p')continue;
+    const h=hnd(sd),g=document.createElement('div');
+    g.className='og'+(U.turn==sd&&!U.over?' turn':'');g.style.color=sd=='a'?'#18e0ff':'#ff1a1a';
+    for(let i=0;i<Math.min(h.length,U.three?7:12);i++)g.append(backEl());
+    const n=document.createElement('b');n.textContent=h.length;g.append(n);op.append(g);
+  }
   document.getElementById('udraw').classList.toggle('glow',my);
   const ds=document.getElementById('udisc');ds.textContent='';ds.append(cardEl(topC()));
   document.getElementById('ucol').style.background=CN[U.cur];
   const h=document.getElementById('uhand');h.textContent='';
   U.hand.forEach((c,i)=>{const e=cardEl(c);e.classList.add(my&&can(c)?'pl':'dim');e.onclick=()=>unoPlay(i);h.append(e)});
 }
-function give(side,n){(side=='p'?U.hand:U.ai).push(...drawC(n))}
+function give(sd,n){hnd(sd).push(...drawC(n))}
 function unoPlay(i){
   if(!U||U.over||U.turn!='p')return;
   const c=U.hand[i];if(!c||!can(c))return;
@@ -791,45 +928,56 @@ function unoPlay(i){
   unoMove('p',i,c.c);
 }
 function unoMove(side,i,col){
-  const hand=side=='p'?U.hand:U.ai,opp=side=='p'?'k':'p',c=hand.splice(i,1)[0];
+  const hand=hnd(side),c=hand.splice(i,1)[0];
   U.disc.push(c);U.cur=c.c=='w'?col:c.c;U.drew=false;
-  let skip=c.v=='S'||c.v=='R';
-  if(c.v=='D'){give(opp,2);skip=true}
-  if(c.v=='F'){give(opp,4);skip=true}
+  let skip=c.v=='S';
+  if(c.v=='R'){if(U.order.length==2)skip=true;else U.dir*=-1}
+  const nx=nextOf(side,1);
+  if(c.v=='D'){give(nx,2);skip=true}
+  if(c.v=='F'){give(nx,4);skip=true}
   if(!hand.length){unoEnd(side);return}
-  if(side=='k'){if(c.v=='D')quip('Draw two!','excited');else if(c.v=='F')quip('Draw four, sorry!','suspicious');else if(hand.length==1)quip('Uno!','excited')}
-  else if(hand.length==1)quip('Uno! One card left.','surprised');
-  U.turn=skip?side:opp;unoRender();
-  if(U.turn=='k')setTimeout(aiMove,1000);
+  if(side!='p'){
+    if(c.v=='D')sq(side,'Draw two!','excited');
+    else if(c.v=='F')sq(side,'Draw four, sorry!','suspicious');
+    else if(c.v=='R'&&U.order.length==3)sq(side,'Reverse!','happy');
+    else if(hand.length==1)sq(side,'Uno!','excited');
+  }else if(hand.length==1)quip('Uno! One card left.','surprised');
+  U.turn=nextOf(side,skip?2:1);unoRender();
+  if(U.turn!='p')setTimeout(botMove,1000);
 }
-function bestCol(){const n={r:0,y:0,g:0,b:0};U.ai.forEach(c=>{if(c.c!='w')n[c.c]++});return[...COLS].sort((a,b)=>n[b]-n[a])[0]}
-function aiMove(){
-  if(!U||U.over||U.turn!='k')return;
-  const ok=U.ai.map((c,i)=>({c,i})).filter(x=>can(x.c));
+function bestCol(h){const n={r:0,y:0,g:0,b:0};h.forEach(c=>{if(c.c!='w')n[c.c]++});return[...COLS].sort((a,b)=>n[b]-n[a])[0]}
+function botMove(){
+  if(!U||U.over||U.turn=='p')return;
+  const side=U.turn,hand=hnd(side),ok=hand.map((c,i)=>({c,i})).filter(x=>can(x.c));
   if(!ok.length){
-    const nc=drawC(1)[0];U.ai.push(nc);
-    if(nc&&can(nc)){unoRender();setTimeout(()=>{if(U&&!U.over)unoMove('k',U.ai.length-1,bestCol())},800)}
-    else{U.turn='p';quip('Hmm, nothing. I pass.','sad');unoRender()}
+    const nc=drawC(1)[0];if(nc)hand.push(nc);
+    if(nc&&can(nc)){unoRender();setTimeout(()=>{if(U&&!U.over&&U.turn==side)unoMove(side,hand.length-1,bestCol(hand))},800)}
+    else{U.turn=nextOf(side,1);sq(side,'Hmm, nothing. I pass.','sad');unoRender();if(U.turn!='p')setTimeout(botMove,1000)}
     return;
   }
   const non=ok.filter(x=>x.c.c!='w'),pick=non.length?non:ok,act2=pick.filter(x=>isNaN(+x.c.v));
-  const pool=(U.hand.length<=2&&act2.length)?act2:pick,ch=pool[Math.floor(Math.random()*pool.length)];
-  unoMove('k',ch.i,bestCol());
+  const low=Math.min(...U.order.filter(z=>z!=side).map(z=>hnd(z).length));
+  const pool=(low<=2&&act2.length)?act2:pick,ch=pool[Math.floor(Math.random()*pool.length)];
+  unoMove(side,ch.i,bestCol(hand));
 }
 function unoEnd(side){
   U.over=true;unoRender();document.getElementById('uwin').hidden=false;
-  if(side=='p')quip('You win! Well played.','sad',true);else quip('I win! Good game.','happy',true);
+  if(side=='p')quip('You win! Well played.','sad',true);
+  else if(side=='k')quip('I win! Good game.','happy',true);
+  else sq('a','Victory is mine. Good game, both of you.','happy',true);
 }
 document.getElementById('udraw').onclick=()=>{
   if(!U||U.over||U.turn!='p')return;
-  if(U.drew){U.drew=false;U.turn='k';unoRender();setTimeout(aiMove,900);return}
+  const pass=()=>{U.drew=false;U.turn=nextOf('p',1);unoRender();if(U.turn!='p')setTimeout(botMove,900)};
+  if(U.drew){pass();return}
   U.hand.push(...drawC(1));U.drew=true;
-  if(!can(U.hand[U.hand.length-1])){U.drew=false;U.turn='k';unoRender();setTimeout(aiMove,1000)}else unoRender();
+  if(!can(U.hand[U.hand.length-1]))pass();else unoRender();
 };
 document.querySelectorAll('.cp').forEach(b=>{b.style.background=CN[b.dataset.c];b.onclick=()=>{document.getElementById('upick').hidden=true;unoMove('p',U.pend,b.dataset.c)}});
-document.getElementById('urep').onclick=unoStart;
+document.getElementById('urep').onclick=()=>unoStart(U?U.three:false);
 document.getElementById('unox').onclick=unoClose;
 document.getElementById('unob').onclick=()=>U?unoClose():unoStart();
+document.getElementById('uno3b').onclick=()=>U&&U.three?unoClose():unoStart(true);
 
 // ---------- ears ----------
 const mic=document.getElementById('mic');
@@ -852,6 +1000,211 @@ mic.addEventListener('click',()=>{
   else{off()}                    // tap again = stop listening
 });
 try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
+
+// ---------- weather (Apollo-style), sun, air, currency, time ----------
+const WXC={0:['☀️','Clear'],1:['🌤️','Mostly clear'],2:['⛅','Partly cloudy'],3:['☁️','Cloudy'],45:['🌫️','Fog'],48:['🌫️','Fog'],51:['🌦️','Light drizzle'],53:['🌦️','Drizzle'],55:['🌧️','Heavy drizzle'],56:['🌧️','Freezing drizzle'],57:['🌧️','Freezing drizzle'],61:['🌧️','Light rain'],63:['🌧️','Rain'],65:['🌧️','Heavy rain'],66:['🌧️','Freezing rain'],67:['🌧️','Freezing rain'],71:['🌨️','Light snow'],73:['🌨️','Snow'],75:['❄️','Heavy snow'],77:['🌨️','Snow grains'],80:['🌦️','Showers'],81:['🌧️','Showers'],82:['⛈️','Heavy showers'],85:['🌨️','Snow showers'],86:['🌨️','Snow showers'],95:['⛈️','Thunderstorm'],96:['⛈️','Thunderstorm with hail'],99:['⛈️','Thunderstorm with hail']};
+const wxc=c=>WXC[c]||['🌡️','Unknown'];
+let wx=null,wxLocCur=null,wxDay=0;
+let ideal=(()=>{try{return JSON.parse(lsGet('kenji-ideal')||'null')}catch(e){return null}})()||{tmin:10,tmax:24,wind:20,rain:25,from:6,to:21};
+const mkd=(c,t)=>{const e=document.createElement('div');e.className=c;e.textContent=t;return e};
+const aqiLabel=n=>n<=20?'good':n<=40?'fair':n<=60?'moderate':n<=80?'poor':n<=100?'very poor':'extremely poor';
+function rate(t,w,pp,pr){
+  if(pr>=1||pp>60||w>ideal.wind+15||t<ideal.tmin-6||t>ideal.tmax+6)return 'bad';
+  if(pp<=ideal.rain&&w<=ideal.wind&&t>=ideal.tmin&&t<=ideal.tmax&&pr<.2)return 'perfect';
+  return 'ok';
+}
+async function wxFetch(loc){
+  const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+loc.lat+'&longitude='+loc.lon+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,uv_index&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,sunrise,sunset,uv_index_max&timezone=auto&forecast_days=10&wind_speed_unit=kmh');
+  if(!r.ok)throw{code:'wx_http'};return await r.json();
+}
+async function airFetch(loc){
+  try{const r=await fetch('https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+loc.lat+'&longitude='+loc.lon+'&current=european_aqi,pm2_5&timezone=auto');return r.ok?(await r.json()).current:null}catch(e){return null}
+}
+async function geocode(name){
+  const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name='+encodeURIComponent(name));
+  const j=await r.json(),x=j.results&&j.results[0];if(!x)throw{code:'no_place'};
+  return{name:x.name,lat:x.latitude,lon:x.longitude};
+}
+function geoHere(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej({code:'no_city'});navigator.geolocation.getCurrentPosition(p=>res({name:'here',lat:p.coords.latitude,lon:p.coords.longitude}),()=>rej({code:'no_city'}),{timeout:8000})})}
+async function wxLoc(city){
+  if(city)return geocode(city);
+  try{const s=JSON.parse(lsGet('kenji-city')||'null');if(s)return s}catch(e){}
+  const h=await geoHere();lsSet('kenji-city',JSON.stringify(h));return h;
+}
+function wxErr(e){
+  const c=e&&e.code;
+  if(c=='no_city')return 'Tell me a city, like weather in Paris, or say set my city to Paris.';
+  if(c=='no_place')return 'I couldn’t find that place.';
+  if(e instanceof TypeError)return 'I can’t reach the weather service from this page. It works from my own-site copy.';
+  return 'I can’t get the weather right now.';
+}
+function wxSay(q,loc){
+  const c=wx.current,d=wx.daily,nm=(loc.name&&loc.name!='here')?' in '+loc.name:'',day=/tomorrow/.test(q)?1:0;
+  const cc=wxc(day?d.weather_code[1]:c.weather_code)[1].toLowerCase(),hm=t=>String(t).slice(11,16),pp=d.precipitation_probability_max[day];
+  if(/\bsunset\b/.test(q))return 'Sunset'+nm+' is at '+hm(d.sunset[day])+'.';
+  if(/\bsunrise\b/.test(q))return 'Sunrise'+nm+' is at '+hm(d.sunrise[day])+'.';
+  if(/\buv\b/.test(q))return 'The UV index is '+(c.uv_index!=null?Math.round(c.uv_index):'unknown')+' right now, and up to '+Math.round(d.uv_index_max[day])+' today.';
+  if(/\bair quality\b/.test(q))return wx.air&&wx.air.european_aqi!=null?'The air quality'+nm+' is '+aqiLabel(wx.air.european_aqi)+'.':'I couldn’t get the air quality.';
+  if(/\b(rain|umbrella|snow)\b/.test(q))return 'There is a '+pp+' percent chance of precipitation '+(day?'tomorrow':'today')+nm+(pp>=40?'. Take an umbrella.':'. You should be fine.');
+  if(day)return 'Tomorrow'+nm+': '+cc+', high '+Math.round(d.temperature_2m_max[1])+', low '+Math.round(d.temperature_2m_min[1])+', and a '+pp+' percent chance of rain.';
+  return 'It’s '+Math.round(c.temperature_2m)+' degrees'+nm+' and '+cc+'. Feels like '+Math.round(c.apparent_temperature)+'. Today’s high is '+Math.round(d.temperature_2m_max[0])+', the low is '+Math.round(d.temperature_2m_min[0])+', with a '+pp+' percent chance of rain.';
+}
+async function wxAsk(q){
+  try{
+    const m=q.match(/\b(?:in|for|at)\s+([a-z][a-z .'\-]*?)(?=\s+(?:today|tomorrow|tonight|now|this|right|on)\b|[?.!,]*$)/);
+    const loc=await wxLoc(m&&!/^(the|a|my)\b/.test(m[1])?m[1].trim():null);
+    wxLocCur=loc;wx=await wxFetch(loc);wx.air=await airFetch(loc);
+    wxDay=0;paintWx();wxOpen();
+    return wxSay(q,loc);
+  }catch(e){return wxErr(e)}
+}
+function wxOpen(){$('wx').hidden=false;paintWx()}
+function hourRows(i){
+  const h=wx.hourly,box=document.createElement('div');
+  for(let k=ideal.from;k<=ideal.to;k++){
+    const x=i*24+k,t=h.temperature_2m[x],w=h.wind_speed_10m[x],pp=h.precipitation_probability[x],rt=rate(t,w,pp,h.precipitation[x]);
+    const r=document.createElement('div');r.className='hr';
+    const sp=mkd('',wxc(h.weather_code[x])[0]+' '+Math.round(t)+'° · '+Math.round(w)+' km/h · '+pp+'% rain');sp.style.flex='1';
+    const b=mkd('rt',rt=='perfect'?'Perfect':rt=='ok'?'OK':'Bad');b.style.background=rt=='perfect'?'#43a047':rt=='ok'?'#fbc02d':'#e53935';
+    r.append(mkd('',p2(k)+':00'),sp,b);box.append(r);
+  }
+  return box;
+}
+function paintWx(){
+  $('itmin').value=ideal.tmin;$('itmax').value=ideal.tmax;$('iwind').value=ideal.wind;$('irain').value=ideal.rain;$('ifrom').value=ideal.from;$('ito').value=ideal.to;
+  if(!wx)return;
+  const c=wx.current,d=wx.daily,h=wx.hourly,cc=wxc(c.weather_code);
+  $('wxc').textContent=(wxLocCur&&wxLocCur.name!='here')?wxLocCur.name:'Your location';
+  $('wxt').textContent=Math.round(c.temperature_2m)+'°';
+  $('wxs').textContent=cc[0]+' '+cc[1]+' · feels '+Math.round(c.apparent_temperature)+'°';
+  $('wxm').textContent='Wind '+Math.round(c.wind_speed_10m)+' km/h · Humidity '+c.relative_humidity_2m+'% · UV '+(c.uv_index!=null?Math.round(c.uv_index):'–')+(wx.air&&wx.air.european_aqi!=null?' · Air '+aqiLabel(wx.air.european_aqi):'')+' · Sunset '+String(d.sunset[0]).slice(11,16);
+  const l=$('wxd');l.textContent='';
+  d.time.forEach((day,i)=>{
+    const row=document.createElement('div');row.className='wr';
+    const bars=document.createElement('div');bars.className='wb';
+    for(let k=ideal.from;k<=ideal.to;k++){const x=i*24+k,b=document.createElement('i');b.className='r-'+rate(h.temperature_2m[x],h.wind_speed_10m[x],h.precipitation_probability[x],h.precipitation[x]);bars.append(b)}
+    row.append(mkd('wn',i==0?'Today':new Date(day+'T12:00').toLocaleDateString('en',{weekday:'short'})),mkd('we',wxc(d.weather_code[i])[0]),mkd('wt',Math.round(d.temperature_2m_max[i])+'° / '+Math.round(d.temperature_2m_min[i])+'°'),bars);
+    row.onclick=()=>{wxDay=wxDay==i?-1:i;paintWx()};
+    l.append(row);
+    if(wxDay==i)l.append(hourRows(i));
+  });
+}
+$('wxx').onclick=()=>{$('wx').hidden=true};
+$('wxb').onclick=async()=>{if(wx){wxOpen();return}quip(await wxAsk('weather today'),'happy',true)};
+$('idsave').onclick=()=>{
+  const n=id=>Number($(id).value);
+  ideal={tmin:n('itmin'),tmax:n('itmax'),wind:n('iwind'),rain:n('irain'),from:Math.max(0,Math.min(23,n('ifrom'))),to:Math.max(0,Math.min(23,n('ito')))};
+  lsSet('kenji-ideal',JSON.stringify(ideal));paintWx();
+};
+const CUR={dollar:'USD',dollars:'USD',usd:'USD',buck:'USD',bucks:'USD',euro:'EUR',euros:'EUR',eur:'EUR',pound:'GBP',pounds:'GBP',gbp:'GBP',yen:'JPY',jpy:'JPY',franc:'CHF',francs:'CHF',chf:'CHF',krona:'SEK',sek:'SEK',zloty:'PLN',pln:'PLN',rupee:'INR',rupees:'INR',inr:'INR',cad:'CAD',aud:'AUD',lira:'TRY',try:'TRY'};
+async function infoShortcut(q){
+  if(/\b(weather|forecast|temperature|umbrella|sunset|sunrise|uv index|air quality|how (hot|cold|warm)|will it (rain|snow))\b|\bis it (raining|snowing|cold|hot|warm)\b/.test(q))return await wxAsk(q);
+  const sc=q.match(/\b(?:set my (?:city|location|home) to|i live in|my city is|my location is)\s+([a-z][a-z .'\-]+)/);
+  if(sc){try{const loc=await geocode(sc[1].trim());lsSet('kenji-city',JSON.stringify(loc));return 'Okay, I’ll use '+loc.name+' for the weather.'}catch(e){return wxErr(e)}}
+  if(/\bwhat time is it\b|\bwhat('?s| is) the time\b/.test(q))return 'It’s '+new Date().toLocaleTimeString('en',{hour:'numeric',minute:'2-digit'})+'.';
+  if(/\bwhat('?s| is) (the|today’?s|today's) (date|day)\b|\bwhat day is it\b/.test(q))return 'Today is '+new Date().toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric'})+'.';
+  if(/\bbattery\b/.test(q)){
+    try{const b=await navigator.getBattery();return 'The battery is at '+Math.round(b.level*100)+' percent'+(b.charging?' and charging.':'.')}catch(e){return 'I can’t see the battery on this device.'}
+  }
+  const cm=q.match(/(\d+(?:[.,]\d+)?)\s*([a-z]+)\s+(?:in|to|into)\s+([a-z]+)/);
+  if(cm&&CUR[cm[2]]&&CUR[cm[3]]){
+    try{
+      const a=CUR[cm[2]],b=CUR[cm[3]],n=Number(cm[1].replace(',','.'));
+      const r=await fetch('https://api.frankfurter.dev/v1/latest?base='+a+'&symbols='+b);const j=await r.json();
+      return n+' '+a+' is about '+(n*j.rates[b]).toFixed(2)+' '+b+'.';
+    }catch(e){return e instanceof TypeError?'I can’t reach the exchange rates from this page. It works from my own-site copy.':'I couldn’t get the exchange rate.'}
+  }
+  return '';
+}
+
+// ---------- ask Kenji to change himself (saved as add-ons that run on top of his code) ----------
+const EXT=[];let pendingMod=null;
+function modsGet(){try{return JSON.parse(lsGet('kenji-mods')||'[]')}catch(e){return[]}}
+function modsSet(a){lsSet('kenji-mods',JSON.stringify(a))}
+function runMod(m){try{(0,eval)(m.code);return true}catch(e){console.warn('change failed',e);return false}}
+(function applyMods(){
+  if(lsGet('kenji-modrun')=='1'){modsSet([]);lsSet('kenji-modrun','0');setTimeout(()=>quip('My last change broke me, so I removed my changes.','sad',true),2500);return}
+  lsSet('kenji-modrun','1');
+  const ms=modsGet(),ok=ms.filter(runMod);if(ok.length!=ms.length)modsSet(ok);
+  setTimeout(()=>lsSet('kenji-modrun','0'),4000);
+})();
+async function modShortcut(q){
+  if(/\b(undo|revert)\b.*\b(change|mod|that|it)\b/.test(q)){const a=modsGet();if(!a.length)return 'I haven’t changed anything yet.';a.pop();modsSet(a);return 'Undone. Reload my page to see it fully reset.'}
+  if(/\b(reset|remove|clear)\b.*\b(changes|mods|modifications|edits)\b/.test(q)){modsSet([]);return 'All my changes are removed. Reload me to reset fully.'}
+  if(/\b(change|make|turn|set|rewrite|modify|reprogram|edit|update|customi[sz]e|add)\b.*\b(yourself|your (own )?(code|eyes?|look|looks|face|ui|colou?rs?|screen|background|commands?|buttons?|lines|jokes|personality|name))\b/.test(q))return await modPlan(q);
+  return '';
+}
+async function modPlan(q){
+  const p=`You can change a web page called Kenji by writing JavaScript that runs once at page load, in the global scope. Available globals: RED (let, eye color string), L (object: emotion name -> [width,height,innerLid,outerLid,happyArch,rightEyeScale,rightEyeLift]; add or edit emotions), PEP and RAND (arrays of [text,emotion] lines he says on his own), WAKE (array of wake words), SYS (let string, his AI instructions; you may append to it), EXT (array: push an async function(q) that returns a string to speak, or nothing, to add new voice commands; q is lowercase text), speak(text), quip(text,emotion,true), openOv("timer"|"alarms"|"stopwatch"|"home"|"spotify"|"set"), document.body, document.head. For visual changes inject a style element; the eyes are drawn on a canvas using RED. Never remove existing features. Keep the code short and safe. The request: "${q}". Reply ONLY with JSON: {"summary":"one short spoken sentence describing the change","code":"the JavaScript"}`;
+  const o=parse(await think(p));
+  if(!o||!o.code)return 'I couldn’t work out how to change that.';
+  try{new Function(o.code)}catch(e){return 'My idea had a mistake in it. Try asking another way.'}
+  pendingMod={desc:q,code:o.code};
+  return (o.summary||'I have a change ready')+'. Should I apply it? Say yes or no.';
+}
+async function modAnswer(q){
+  if(/\b(yes|yeah|yep|apply|do it|sure|okay|ok|go ahead)\b/.test(q)){
+    const m=pendingMod;pendingMod=null;
+    if(runMod(m)){const a=modsGet();a.push({desc:m.desc,code:m.code});modsSet(a);return 'Done! Say undo that if you don’t like it.'}
+    return 'That change didn’t work, so I left myself alone.';
+  }
+  if(/\b(no|nope|cancel|never mind|dont|don’t)\b/.test(q)){pendingMod=null;return 'Okay, I won’t change anything.'}
+  return null;
+}
+
+// ---------- Atlas (cyan eyes) and the Kenji + Atlas duet ----------
+const DUET_FALLBACK=[
+ {who:'kenji',say:'Hey Atlas! Did you know I can blink in under a tenth of a second?',emotion:'excited'},
+ {who:'atlas',say:'Impressive. A human blink takes about three hundred milliseconds. You are showing off.',emotion:'happy'},
+ {who:'kenji',say:'Maybe a little! What do you think about all day?',emotion:'happy'},
+ {who:'atlas',say:'Mostly maps, patterns, and why tea gets cold so quickly. And you?',emotion:'neutral'},
+ {who:'kenji',say:'Timers! I love timers. Beep, beep, beep!',emotion:'excited'},
+ {who:'atlas',say:'Of course you do. Never change, Kenji.',emotion:'happy'}];
+function atlasShow(on){AT.on=on;$('atlb').classList.toggle('on',on)}
+function atlasIntro(){
+  if(duetOn)duetStop();
+  atlasShow(true);busy=true;emo='happy';
+  afterSpeech=()=>{busy=true;emo='excited';speak('Yay, a new friend! Hi Atlas, welcome!','k')};
+  speak('Hello. I’m Atlas, Kenji’s partner. I’m calm, curious, and I love facts. If you ever need someone to think things through, just call my name.','a');
+}
+function atlasHide(){
+  if(duetOn)duetStop();
+  if(!AT.on)return;
+  busy=true;emo='happy';afterSpeech=()=>atlasShow(false);
+  speak('Goodbye for now.','a');
+}
+function duetStop(){duetOn=false;afterSpeech=null;stopSpeech();busy=false;emo='neutral';AT.emo='neutral';curWho='k';$('duetb').classList.remove('on')}
+async function duetStart(topic){
+  if(duetOn){duetStop();return}
+  atlasShow(true);stopSpeech();duetOn=true;busy=true;emo='thinking';AT.emo='thinking';
+  $('duetb').classList.add('on');
+  let lines=null;
+  try{
+    const p=`Write a short, friendly conversation between two home assistant robots. Kenji is cheerful, playful and a bit silly (red eyes). Atlas is calm, thoughtful, dry-witted and loves facts (cyan eyes). They talk to each other, not to a person. ${topic?'Topic: '+topic+'.':'Pick any fun topic.'} Exactly 8 lines, alternating, starting with Kenji. Each line under 25 words. Reply ONLY with JSON: {"lines":[{"who":"kenji or atlas","say":"...","emotion":"neutral|happy|sad|angry|confused|surprised|sleepy|excited|scared|suspicious"}]}`;
+    const o=parse(await think(p));
+    lines=(o&&Array.isArray(o.lines)?o.lines:[]).filter(l=>l&&l.say);
+  }catch(e){lines=null}
+  if(!duetOn)return;
+  duetPlay(lines&&lines.length?lines:DUET_FALLBACK,0);
+}
+function duetPlay(ls,i){
+  if(!duetOn)return;
+  if(i>=ls.length){duetStop();return}
+  const l=ls[i],a=/atlas/i.test(l.who);
+  busy=true;emo=(l.emotion in L)?l.emotion:'neutral';
+  afterSpeech=()=>duetPlay(ls,i+1);
+  speak(String(l.say).slice(0,220),a?'a':'k');
+}
+async function atlasShortcut(q){
+  if(/\b(bring out|show|call|summon|wake|introduce|meet)\b.*\batlas\b|\bwhere('?s| is) atlas\b/.test(q)){atlasIntro();return true}
+  if(/\b(hide|dismiss|send away|say goodbye to)\b.*\batlas\b|\batlas\b.*\b(go away|goodbye|bye)\b/.test(q)){atlasHide();return true}
+  if(/\b(talk|chat|speak|discuss|debate)\b.*\b(kenji|each other|you two)\b|\b(you two|you both|both of you)\b.*\b(talk|chat|speak)\b/.test(q)){
+    const t=q.match(/\babout\s+(.+)$/);duetStart(t?t[1].replace(/[?.!]+$/,''):'');return true;
+  }
+  return false;
+}
+$('atlb').onclick=()=>AT.on?atlasHide():atlasIntro();
+$('duetb').onclick=()=>duetOn?duetStop():duetStart('');
 </script>
 </body>
-</html>
+  </html>
