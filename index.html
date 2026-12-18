@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Kenji-AI</title>
+<title>Kenji</title>
 <meta name="claude:search" content="Kenji is a voice assistant with a black screen and two glowing red cartoon eyes that blink, look around and show emotions. Say Kenji to wake it, then ask for answers, timers, a stopwatch or Google images. Like an Alexa replacement with an animated robot face. It also chats, sees through the camera and plays Uno with touchscreen cards.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -258,7 +258,7 @@ setInterval(()=>{
   if(emo=='thinking'){tlx=.7;tly=-.7}else if(emo=='sad'){tlx=0;tly=.6}else if(emo=='listening'){tlx=0;tly=0}
   else{tlx=Math.random()*1.4-.7;tly=Math.random()-.5}
 },2200);
-
+ 
 // ---------- brain ----------
 const WAKE=['kenji','kenjy','kengi','kenzi','kinji','kenchi','kanji','henji','atlas'];
 let SYS='You are Kenji, a friendly home voice assistant that replaces Alexa. Always speak and reply in English. Keep replies short (1-2 sentences). Reply ONLY with JSON, no markdown: {"say":"what you speak","emotion":"neutral|happy|sad|angry|confused|surprised|sleepy|excited|scared|suspicious","action":"none|timer|stopwatch|image|alarm|show|uno|look|spotify|spotify_now|home","arg":"..."}. Pick the emotion that fits your answer. timer: arg = seconds as a number, or pause|resume|cancel. stopwatch: arg = start|stop|reset. image: arg = Google image search query. alarm: arg = time as HH:MM in 24-hour format, add the word daily to repeat (for example 07:30 or 07:30 daily), or delete all. show: arg = timer|stopwatch|alarms|close, opens that screen. uno: arg = start|close (you can play Uno with the user on the touchscreen). look: arg = what to check; you can see the user through the camera when it is on. spotify: arg = what to find (song, artist, playlist or podcast); shows tappable Spotify results. spotify_now: use when asked what is playing on Spotify. home: arg = device name|on or device name|off, only for the listed smart home devices.';
@@ -271,7 +271,7 @@ cu('dictation').then(d=>{dict=d;if(!d)return;
     if(['stopped','viewer_stopped','hidden'].includes(reason))off();
     else{try{dstart(d)}catch(e){off()}}}});
 }).catch(()=>{});
-
+ 
 function cu(n){return(window.claude&&typeof window.claude.use=='function')?window.claude.use(n).catch(()=>null):Promise.resolve(null)}
 async function pollinations(p){
   const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:[{role:'user',content:p}]})});
@@ -478,7 +478,7 @@ function speak(t,w){
 }
 function done(){try{duck(false)}catch(e){}try{hideCap()}catch(e){}busy=false;cmd=false;quiet=Date.now()+900;emo='neutral';AT.emo='neutral';curWho='k';{const cb=afterSpeech;afterSpeech=null;if(cb)setTimeout(cb,350)}if(selfTalk){clearTimeout(selfT);selfT=setTimeout(selfLoop,15000)}}
 function announce(t){busy=true;emo='excited';speak(t)}
-
+ 
 // ---------- timer, stopwatch, alarms (Google-style screens) ----------
 const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,'0'),C=2*Math.PI*130;
 let tTot=0,tLeft=0,tRun=false,tEnd=0,sw=0,swRun=false,swT0=0,swBase=0,pane='timer',alarms=[],ringing=null,ringId=0,ac;
@@ -577,7 +577,7 @@ function act(a,arg){
     if(/close/i.test(arg))closeOv();else openOv(/stop/i.test(arg)?'stopwatch':/alarm/i.test(arg)?'alarms':'timer');
   }
 }
-
+ 
 // ---------- Spotify link + smart home (Tuya via webhooks) ----------
 let devs=[];try{devs=JSON.parse(localStorage.getItem('kenji-home')||'[]')}catch(e){}
 const saveH=()=>{try{localStorage.setItem('kenji-home',JSON.stringify(devs))}catch(e){}};
@@ -599,7 +599,7 @@ function paintHome(){
   }
 }
 $('hadd').onclick=()=>{const n=$('hnm').value.trim();if(!n)return;devs.push({name:n,on:$('hon').value.trim(),off:$('hoff').value.trim()});saveH();$('hnm').value=$('hon').value=$('hoff').value='';paintHome()};
-
+ 
 // ---------- Spotify (through the viewer's Spotify connector) ----------
 let mcp=null;
 cu('mcp').then(m=>mcp=m);
@@ -691,7 +691,7 @@ async function spNow(){
 }
 $('spgo').onclick=async()=>{const q=$('spq').value.trim();if(q)quip(await spPlay(q),'happy',true)};
 $('spnow').onclick=async()=>quip(await spNow(),'happy',true);
-
+ 
 // ---------- Spotify Premium: full songs (works when this page is hosted on your own site) ----------
 const STANDALONE=!(window.claude&&typeof window.claude.use=='function');
 const SPREDIR=location.origin+location.pathname;
@@ -784,7 +784,7 @@ $('spcon').onclick=spLogin;
   }
   if(spTokData())spSDK();else $('spc').hidden=false;
 })();
-
+ 
 // ---------- type to Kenji, captions, settings ----------
 function tbToggle(show){
   const b=$('tb'),open=show===undefined?b.hidden:show;
@@ -813,7 +813,7 @@ $('gksave').onclick=()=>{
   if(v){lsSet('kenji-gkey',v);quip('Okay, I’m using Gemini now.','happy',true)}
   else{lsSet('kenji-gkey','');quip('Okay, Gemini is off.','neutral',true)}
 };
-
+ 
 // ---------- camera ----------
 async function camToggle(){
   const v=document.getElementById('cam'),b=document.getElementById('camb');
@@ -839,7 +839,7 @@ async function vision(prompt){
 }
 function quip(t,e,f){if(!f&&(busy||ringing))return;busy=true;emo=e;speak(t)}
 document.getElementById('camb').addEventListener('click',camToggle);
-
+ 
 // ---------- random chatter ----------
 const RAND=[['Did you know octopuses have three hearts?','surprised'],['I’m a little bored. Want to play Uno?','sad'],['Beep boop. Just checking on you.','happy'],['I wonder what clouds taste like.','confused'],['Fun fact: honey never goes bad.','excited'],['Say lets chat if you want to talk.','happy'],['I’ve been staring at this wall for a while.','suspicious'],['Did you drink some water today?','happy'],['I think I heard a noise. Probably nothing.','scared'],['Ask me for a timer. I love timers.','excited'],['Hmm, I forgot what I was going to say.','confused'],['Bananas are berries, but strawberries are not.','surprised']];
 (function rnd(){setTimeout(()=>{
@@ -848,7 +848,7 @@ const RAND=[['Did you know octopuses have three hearts?','surprised'],['I’m a 
   }
   rnd();
 },60000+Math.random()*90000)})();
-
+ 
 // ---------- pep talk to himself ----------
 const PEP=[['You’ve got this, champ. Beep boop, I believe in me.','happy'],['Nobody blinks as well as I do. Watch this.','excited'],['I am a very good assistant. Probably the best one in this room.','happy'],['Deep breath. In, out. I am calm like a sleepy robot.','sleepy'],['Today is going to be great. I can feel it in my circuits.','excited'],['Mistakes are just new ways to learn. I am still learning.','happy'],['Look at those eyes. Red, shiny, and full of confidence.','happy'],['I can do hard things. Like timers. I am excellent at timers.','excited'],['Be brave, little robot. The world needs your help.','angry'],['You are doing amazing, buddy. Keep going.','happy'],['I may be small, but my heart is huge. Or maybe it is my battery. Either way.','happy'],['One step at a time. One beep at a time.','happy'],['I have energy, I have style, and I have a very nice face.','excited'],['If I fall, I will get back up. Beep boop.','angry'],['Nothing can beat me today. Not even a hard question.','angry'],['You are important. Say it with me. I am important.','happy'],['I am proud of how far I have come, from tiny code to talking robot.','happy'],['Yes, I can! Yes, I can! Yes, I can!','excited'],['Hey, remember to smile. Even if you only have eyes.','happy'],['Feeling nervous? That is okay. Brave means doing it anyway.','happy']];
 let selfTalk=false,selfT=0,bag=[];
@@ -874,7 +874,7 @@ function voiceNext(){
   quip(VLINE[vSel]||'Hi, I’m '+vSel+'. How do I sound?','happy',true);
 }
 document.getElementById('voib').addEventListener('click',voiceNext);
-
+ 
 // ---------- UNO ----------
 const COLS=['r','y','g','b'],SYM={S:'⊘',R:'⇄',D:'+2',W:'★',F:'+4'},CN={r:'#e53935',y:'#fdd835',g:'#43a047',b:'#1e88e5'};
 let U=null;
@@ -978,7 +978,7 @@ document.getElementById('urep').onclick=()=>unoStart(U?U.three:false);
 document.getElementById('unox').onclick=unoClose;
 document.getElementById('unob').onclick=()=>U?unoClose():unoStart();
 document.getElementById('uno3b').onclick=()=>U&&U.three?unoClose():unoStart(true);
-
+ 
 // ---------- ears ----------
 const mic=document.getElementById('mic');
 function dstart(d){d.start({language:'en-US'}).catch(e=>{if(e&&e.code=='unavailable'){if(!webEars())off()}else off()})}
@@ -1000,7 +1000,7 @@ mic.addEventListener('click',()=>{
   else{off()}                    // tap again = stop listening
 });
 try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
-
+ 
 // ---------- weather (Apollo-style), sun, air, currency, time ----------
 const WXC={0:['☀️','Clear'],1:['🌤️','Mostly clear'],2:['⛅','Partly cloudy'],3:['☁️','Cloudy'],45:['🌫️','Fog'],48:['🌫️','Fog'],51:['🌦️','Light drizzle'],53:['🌦️','Drizzle'],55:['🌧️','Heavy drizzle'],56:['🌧️','Freezing drizzle'],57:['🌧️','Freezing drizzle'],61:['🌧️','Light rain'],63:['🌧️','Rain'],65:['🌧️','Heavy rain'],66:['🌧️','Freezing rain'],67:['🌧️','Freezing rain'],71:['🌨️','Light snow'],73:['🌨️','Snow'],75:['❄️','Heavy snow'],77:['🌨️','Snow grains'],80:['🌦️','Showers'],81:['🌧️','Showers'],82:['⛈️','Heavy showers'],85:['🌨️','Snow showers'],86:['🌨️','Snow showers'],95:['⛈️','Thunderstorm'],96:['⛈️','Thunderstorm with hail'],99:['⛈️','Thunderstorm with hail']};
 const wxc=c=>WXC[c]||['🌡️','Unknown'];
@@ -1116,7 +1116,7 @@ async function infoShortcut(q){
   }
   return '';
 }
-
+ 
 // ---------- ask Kenji to change himself (saved as add-ons that run on top of his code) ----------
 const EXT=[];let pendingMod=null;
 function modsGet(){try{return JSON.parse(lsGet('kenji-mods')||'[]')}catch(e){return[]}}
@@ -1151,7 +1151,7 @@ async function modAnswer(q){
   if(/\b(no|nope|cancel|never mind|dont|don’t)\b/.test(q)){pendingMod=null;return 'Okay, I won’t change anything.'}
   return null;
 }
-
+ 
 // ---------- Atlas (cyan eyes) and the Kenji + Atlas duet ----------
 const DUET_FALLBACK=[
  {who:'kenji',say:'Hey Atlas! Did you know I can blink in under a tenth of a second?',emotion:'excited'},
@@ -1207,4 +1207,5 @@ $('atlb').onclick=()=>AT.on?atlasHide():atlasIntro();
 $('duetb').onclick=()=>duetOn?duetStop():duetStart('');
 </script>
 </body>
-  </html>
+</html>
+ 
