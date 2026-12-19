@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Kenji-AI</title>
+<title>Kenji</title>
 <meta name="claude:search" content="Kenji is a voice assistant with a black screen and two glowing red cartoon eyes that blink, look around and show emotions. Say Kenji to wake it, then ask for answers, timers, a stopwatch or Google images. Like an Alexa replacement with an animated robot face. It also chats, sees through the camera and plays Uno with touchscreen cards.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -88,6 +88,8 @@ a.ar{color:#fff;text-decoration:none}
 #atlb,#duetb,#uno3b{left:auto;right:14px;bottom:auto}
 #uno3b{top:calc(env(safe-area-inset-top,0px) + 240px)}
 #atlb{top:calc(env(safe-area-inset-top,0px) + 112px)}#duetb{top:calc(env(safe-area-inset-top,0px) + 176px)}
+#cvb{left:auto;right:14px;bottom:auto;top:calc(env(safe-area-inset-top,0px) + 304px)}
+#cvb svg{stroke:#5dff7a;opacity:1}#cvb.on{box-shadow:0 0 0 3px rgba(93,255,122,.4)}
 #atlb svg,#duetb svg,#uno3b svg{stroke:#18e0ff;opacity:1}#atlb.on,#duetb.on{box-shadow:0 0 0 3px rgba(24,224,255,.4)}
 .sm{width:40px;height:40px}.sm svg{width:20px;height:20px}
 #ti{background:#1f1f1f;color:#fff;border:0;border-radius:12px;padding:12px;font:24px system-ui,sans-serif;color-scheme:dark}
@@ -196,6 +198,7 @@ a.ar{color:#fff;text-decoration:none}
 <button id="voib" class="b s" aria-label="Change voice"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></button>
 <button id="capb" class="b s" aria-label="Captions"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 10a2 2 0 100 4M17 10a2 2 0 100 4"/></svg></button>
 <button id="wxb" class="b s" aria-label="Weather"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/></svg></button>
+<button id="cvb" class="b s" aria-label="Chives"><svg viewBox="0 0 24 24"><path d="M12 21V8M12 8C12 4 9 3 7 3c0 3 1 5 5 5zM12 12c0-3 3-4 5-4 0 3-1 5-5 4z"/></svg></button>
 <button id="uno3b" class="b s" aria-label="Uno with Kenji and Atlas"><svg viewBox="0 0 24 24"><rect x="2" y="8" width="8" height="12" rx="1.5" transform="rotate(-18 6 14)"/><rect x="8" y="4" width="8" height="12" rx="1.5"/><rect x="14" y="8" width="8" height="12" rx="1.5" transform="rotate(18 18 14)"/></svg></button>
 <button id="atlb" class="b s" aria-label="Atlas"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></button>
 <button id="duetb" class="b s" aria-label="Kenji and Atlas talk"><svg viewBox="0 0 24 24"><path d="M3 5h11v7H8l-3 3v-3H3zM10 14h11v6h-2v2l-3-2h-6z"/></svg></button>
@@ -208,60 +211,156 @@ a.ar{color:#fff;text-decoration:none}
 })();
 let RED='#ff1a1a';
 // eye params: width, height, inner lid, outer lid, happy arch, right-eye scale, right-eye lift
-const L={happy:[1,1,0,0,1],excited:[1.1,1.2,0,0,.6],sad:[.95,.9,0,.55,0],angry:[1,.8,.6,.05,0],confused:[1,1,.1,0,0,.65,-.15],surprised:[.85,1.35,0,0,0],scared:[.7,1.3,0,.2,0],sleepy:[1,.9,.45,.45,0],suspicious:[1.1,.7,.35,.35,0],listening:[1.05,1.25,0,0,0],thinking:[1,.9,.2,0,0],neutral:[1,1,0,0,0]};
+const L={happy:[1,1,0,0,1],excited:[1.1,1.2,0,0,.6],sad:[.95,.9,0,.55,0],angry:[1,.8,.6,.05,0],confused:[1,1,.1,0,0,.65,-.15],surprised:[.85,1.35,0,0,0],scared:[.7,1.3,0,.2,0],sleepy:[1,.9,.45,.45,0],suspicious:[1.1,.7,.35,.35,0],listening:[1.05,1.25,0,0,0],thinking:[1,.9,.2,0,0],neutral:[1,1,0,0,0],bored:[1,.9,.55,.55,0,1,0]};
 const EM=Object.keys(L);
+const CCOL='#5dff7a',CV={on:false,show:0,emo:'neutral',cur:[1,1,0,0,0,1,0],blink:1,bt:1,lx:0,ly:0,tlx:0,tly:0,pulse:0},SIDE={},POS={k:{x:.5,s:1},a:{x:.73,s:0},c:{x:.83,s:0}},NAMES={k:'Kenji',a:'Atlas',c:'Chives'};
 const ACOL='#18e0ff',AT={on:false,show:0,emo:'neutral',cur:[1,1,0,0,0,1,0],blink:1,bt:1,lx:0,ly:0,tlx:0,tly:0,pulse:0};
+SIDE.a=AT;SIDE.c=CV;
 let es=1,ey=.5,tes=1,tey=.5,emo='neutral',cur=[1,1,0,0,0,1,0],blink=1,bt=1,lx=0,ly=0,tlx=0,tly=0,pulse=0;
 const c=document.getElementById('c'),x=c.getContext('2d');
 function resize(){const d=devicePixelRatio||1;c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',resize);resize();
-function pair(W,H,yc,k,col,c,bl,lxx,lyy,pul,xc){
-  const b=Math.min(W,H*1.5)*k,pl=1+pul*.3;
+let spk=null,exprTimers=[],curPlan=null;
+const vk=[0,0,0,0,0,0,0],vA=[0,0,0,0,0,0,0];
+function pair(W,H,yc,k,col,c,bl,lxx,lyy,pul,xc,rl){
+  const b=Math.min(W,H*1.5)*k,pl=1+pul*.3,X=xc==null?W/2:xc,Y=H*yc;
+  const yaw=Math.max(-1,Math.min(1,lxx)),ay=Math.abs(yaw);
+  x.save();x.translate(X,Y);x.rotate(rl||0);x.translate(-X,-Y);   // the whole face rolls a little toward who he looks at
   for(const side of [-1,1]){
-    const sc=side==1?c[5]:1,ew=b*.1*c[0]*sc,eh=b*.15*c[1]*sc*bl*pl;
-    const cx=(xc==null?W/2:xc)+side*b*.22+lxx*b*.05,cy=H*yc+(side==1?c[6]*b*.15:0)+lyy*b*.04;
-    x.fillStyle=col;x.beginPath();x.roundRect(cx-ew,cy-eh,ew*2,eh*2,ew*.55);x.fill();
-    x.fillStyle='#000';
-    const dir=-side,ix=cx+dir*(ew+6),ox=cx-dir*(ew+6),top=cy-eh;
-    x.beginPath();x.moveTo(ox,top-6);x.lineTo(ix,top-6);x.lineTo(ix,top+2*eh*c[2]);x.lineTo(ox,top+2*eh*c[3]);x.fill();
-    if(c[4]>.01){x.beginPath();x.arc(cx,cy+eh*(2-c[4]*1.2),ew*1.25,0,7);x.fill()}
+    const far=side*yaw>0,wsc=far?1-.22*ay:1+.08*ay,sc=side==1?c[5]:1;
+    const ew=b*.1*c[0]*sc*wsc,eh0=b*.15*c[1]*sc*bl*pl;
+    const droop=Math.max(0,(c[2]+c[3])/2),eh=eh0*(1-.45*droop);        // sleepy / squinting: the eye gets lower, no eyebrow wedge
+    const cx=X+side*b*.22*(1-.1*ay)+yaw*b*.09,cy=Y+(side==1?c[6]*b*.15:0)+lyy*b*.05+(eh0-eh);
+    x.save();x.translate(cx,cy);x.rotate(-side*(c[2]-c[3])*.42);      // angry / sad: the eye itself tilts
+    x.shadowColor=col;x.shadowBlur=b*.05;x.fillStyle=col;
+    x.beginPath();x.roundRect(-ew,-eh,ew*2,eh*2,Math.min(ew,eh)*.75);x.fill();
+    x.shadowBlur=0;
+    if(c[4]>.01){x.fillStyle='#000';x.beginPath();x.arc(0,eh*(2-c[4]*1.2),ew*1.25,0,7);x.fill()}
+    x.restore();
   }
+  x.restore();
 }
 function draw(){
   const W=innerWidth,H=innerHeight;x.fillStyle='#000';x.fillRect(0,0,W,H);
-  const a=AT.show;
-  if(U&&U.three){
-    pair(W,H,ey,es,RED,cur,blink,lx,ly,pulse,W*.27);
-    if(a>.02)pair(W,H,ey,es*a,ACOL,AT.cur,AT.blink,AT.lx,AT.ly,AT.pulse,W*.73);
-    return;
+  const tm=performance.now()/1000;
+  const sway=w=>spk==w?(.06*Math.sin(tm*2.1)+.025*Math.sin(tm*5.3)):0;   // a gentle head sway while talking
+  const ST={k:{c:cur,bl:blink,lx:lx,ly:ly,p:pulse,col:RED},a:{c:AT.cur,bl:AT.blink,lx:AT.lx,ly:AT.ly,p:AT.pulse,col:ACOL},c:{c:CV.cur,bl:CV.blink,lx:CV.lx,ly:CV.ly,p:CV.pulse,col:CCOL}};
+  for(const id of ['k','a','c']){
+    const P=POS[id];if(P.s<.02)continue;const S=ST[id];
+    pair(W,H,ey,P.s*es,S.col,S.c,S.bl,S.lx,S.ly,S.p,W*P.x,S.lx*.13+sway(id));
   }
-  pair(W,H,ey+(.27-ey)*a,es*(1-.42*a),RED,cur,blink,lx,ly,pulse);
-  if(a>.02)pair(W,H,.73,.58*a,ACOL,AT.cur,AT.blink,AT.lx,AT.ly,AT.pulse);
 }
+const vC=[0,0,0,0,0,0,0],pe={k:'neutral',a:'neutral',c:'neutral'};
+let VIS=['k'];
+const emoOf=w=>w=='k'?emo:SIDE[w].emo;
 function frame(){
+  const tm=performance.now()/1000;
   const g=L[emo]||L.neutral;
-  for(let i=0;i<7;i++){const t=g[i]??(i==5?1:0);cur[i]+=(t-cur[i])*.12}
-  const ga=L[AT.emo]||L.neutral;for(let i=0;i<7;i++){const t2=ga[i]??(i==5?1:0);AT.cur[i]+=(t2-AT.cur[i])*.12}
-  AT.blink+=(AT.bt-AT.blink)*.5;AT.lx+=(AT.tlx-AT.lx)*.15;AT.ly+=(AT.tly-AT.ly)*.15;AT.pulse*=.94;
-  AT.show+=((AT.on&&(!U||U.three)?1:0)-AT.show)*.1;
-  blink+=(bt-blink)*.5;es+=(tes-es)*.12;ey+=(tey-ey)*.12;lx+=(tlx-lx)*.15;ly+=(tly-ly)*.15;pulse*=.94;
+  for(let i=0;i<7;i++){const t=g[i]??(i==5?1:0);vk[i]+=(t-cur[i])*.03-vk[i]*.346;cur[i]+=vk[i]}   // smooth, no bounce
+  for(const [S,V] of [[AT,vA],[CV,vC]]){
+    const ga=L[S.emo]||L.neutral;
+    for(let i=0;i<7;i++){const t2=ga[i]??(i==5?1:0);V[i]+=(t2-S.cur[i])*.03-V[i]*.346;S.cur[i]+=V[i]}
+    S.blink+=(S.bt-S.blink)*.38;S.lx+=(S.tlx-S.lx)*.14;S.ly+=(S.tly-S.ly)*.14;S.pulse*=.94;
+  }
+  blink+=(bt-blink)*.38;es+=(tes-es)*.12;ey+=(tey-ey)*.12;lx+=(tlx-lx)*.14;ly+=(tly-ly)*.14;pulse*=.94;
+  const vis=['k'];if(AT.on&&(!U||U.three))vis.push('a');if(CV.on&&!U)vis.push('c');   // who is on screen and where they stand
+  const n=vis.length,xs=n==1?[.5]:n==2?[.27,.73]:[.17,.5,.83],ks=(U&&U.three)?1:(n==1?1:n==2?.58:.4);
+  for(const id of ['k','a','c']){const i=vis.indexOf(id),P=POS[id];if(i>=0){P.x+=(xs[i]-P.x)*.12;P.s+=(ks-P.s)*.12}else P.s+=(0-P.s)*.12}
+  VIS=vis;
+  const bob=(w,p)=>spk==w?Math.max(p,.07+.1*Math.abs(Math.sin(tm*(7+w.charCodeAt(0)%3))*Math.sin(tm*2.9))):p;   // eyes bob while talking
+  pulse=bob('k',pulse);AT.pulse=bob('a',AT.pulse);CV.pulse=bob('c',CV.pulse);
+  for(const w of['k','a','c']){const e=emoOf(w);if(e!==pe[w]){if(e=='bored')eyeRoll(w);pe[w]=e}}   // bored: he rolls his eyes
   draw();requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 (function nextBlink(){setTimeout(()=>{bt=.05;setTimeout(()=>{bt=1;nextBlink()},110)},2500+Math.random()*3000)})();
+(function cvBlink(){setTimeout(()=>{CV.bt=.05;setTimeout(()=>{CV.bt=1;cvBlink()},110)},3000+Math.random()*3200)})();
 (function atBlink(){setTimeout(()=>{AT.bt=.05;setTimeout(()=>{AT.bt=1;atBlink()},110)},2800+Math.random()*3200)})();
-setInterval(()=>{
-  if(AT.emo=='thinking'){AT.tlx=-.7;AT.tly=-.7}else if(AT.emo=='sad'){AT.tlx=0;AT.tly=.6}else if(AT.emo=='listening'){AT.tlx=-.5;AT.tly=-.4}
-  else{AT.tlx=Math.random()*1.4-.7;AT.tly=Math.random()-.5}
-},2400);
-setInterval(()=>{
-  if(emo=='thinking'){tlx=.7;tly=-.7}else if(emo=='sad'){tlx=0;tly=.6}else if(emo=='listening'){tlx=0;tly=0}
-  else{tlx=Math.random()*1.4-.7;tly=Math.random()-.5}
-},2200);
-
+// where each one looks: at the user, at whoever is talking (about 40 degrees), at the cards, or around
+const rollUntil={k:0,a:0,c:0};
+const gz=(w,tx,ty)=>{if(w=='k'){tlx=tx;tly=ty}else{SIDE[w].tlx=tx;SIDE[w].tly=ty}};
+const dirTo=(from,to)=>Math.sign(POS[to].x-POS[from].x)||1;
+function eyeRoll(w){
+  const pts=[[.8,.1],[.7,-.5],[0,-.85],[-.7,-.5],[-.8,.1],[0,.1]];
+  rollUntil[w]=Date.now()+pts.length*170+500;
+  pts.forEach((p,i)=>setTimeout(()=>gz(w,p[0],p[1]),i*170));
+}
+function gazePick(who){
+  const em=emoOf(who),others=VIS.filter(v=>v!=who),toward=id=>dirTo(who,id)*.8;
+  let tx,ty;
+  if(U&&U.three&&!U.over){
+    if(U.turn=='p'){tx=(Math.random()-.5)*.3;ty=.6}
+    else if(U.turn==who){tx=(Math.random()-.5)*.3;ty=.5}
+    else if(VIS.includes(U.turn)){tx=toward(U.turn);ty=(Math.random()-.5)*.2}
+    else{tx=0;ty=.3}
+  }else if(em=='thinking'){tx=others.length?dirTo(who,others[0])*.5:.4;ty=-.7}
+  else if(em=='sad'){tx=(Math.random()-.5)*.4;ty=.6}
+  else if(em=='bored'){tx=(Math.random()-.5)*.6;ty=-.35}
+  else if(others.length&&spk&&VIS.includes(spk)){
+    if(spk==who){
+      const tgt=(spkTo&&VIS.includes(spkTo))?spkTo:others[0];
+      if(duetOn&&Math.random()<.7){tx=toward(tgt);ty=(Math.random()-.5)*.2}else{tx=-dirTo(who,tgt)*.25+(Math.random()-.5)*.4;ty=-.2+Math.random()*.3}
+    }else if(Math.random()<.9){tx=toward(spk);ty=(Math.random()-.5)*.15}else{tx=-dirTo(who,spk)*.3;ty=.2}
+  }
+  else if(spk==who){tx=(Math.random()-.5)*.3;ty=(Math.random()-.5)*.2}
+  else if(em=='listening'){tx=0;ty=0}
+  else{tx=(Math.random()-.5)*1.4;ty=(Math.random()-.5)*.9}
+  return[tx,ty];
+}
+function gazeNow(){for(const w of['k','a','c']){if(Date.now()<rollUntil[w])continue;const g=gazePick(w);gz(w,g[0],g[1])}}
+function gazeLoop(who){
+  if(Date.now()>=rollUntil[who]){const g=gazePick(who);gz(who,g[0],g[1])}
+  setTimeout(()=>gazeLoop(who),700+Math.random()*1900);
+}
+setTimeout(()=>{gazeLoop('k');gazeLoop('a');gazeLoop('c')},50);
+ 
+// expressions that change while a sentence is spoken, and the listener reacts to them
+const REACT={bored:'suspicious',happy:'happy',excited:'happy',sad:'sad',angry:'surprised',scared:'scared',surprised:'surprised',confused:'confused',suspicious:'suspicious',sleepy:'sleepy',neutral:'listening'};
+function setEmo(who,e){
+  if(who=='k')emo=e;else SIDE[who].emo=e;
+  if(duetOn){const o=REACT[e]||'listening';for(const v of VIS)if(v!=who){if(v=='k')emo=o;else SIDE[v].emo=o}}
+  gazeNow();
+}
+function chunkEmo(c,base){
+  const s=c.toLowerCase();
+  if(/\b(bored|boring|whatever|meh|yawn|dull)\b/.test(s))return 'bored';
+  if(/\b(sorry|sad|unfortunately|can’t|cannot|can't|miss|lost|oops|alas)\b/.test(s))return 'sad';
+  if(/\b(angry|hate|annoy|ugh|terrible|furious|ridiculous)\b/.test(s))return 'angry';
+  if(/\b(wow|whoa|surpris|amazing|incredible|oh my|gosh|no way|really)\b/.test(s))return 'surprised';
+  if(/\b(afraid|scary|scared|danger|spooky|careful|noise)\b/.test(s))return 'scared';
+  if(/\b(hmm|maybe|perhaps|not sure|wonder|probably|unclear|suspicious)\b/.test(s))return 'suspicious';
+  if(/\b(sleep|tired|bedtime)\b/.test(s))return 'sleepy';
+  if(/\?\s*$/.test(c))return 'confused';
+  if(/!\s*$/.test(c)||/\b(yay|great|love|awesome|fun|haha|congrat|welcome|glad|happy|nice|good)\b/.test(s))return /!\s*$/.test(c)?'excited':'happy';
+  return base;
+}
+function exprClear(){exprTimers.forEach(clearTimeout);exprTimers=[];curPlan=null}
+function exprPrepare(who,t,base){
+  exprClear();
+  const parts=t.match(/[^.!?;:,]+[.!?;:,]*\s*/g)||[t],ch=[];let buf='';
+  for(const p of parts){buf+=p;if(buf.trim().length>=14){ch.push(buf);buf=''}}
+  if(buf.trim()){if(ch.length)ch[ch.length-1]+=buf;else ch.push(buf)}
+  let pos=0;const items=[];
+  for(const c of ch){items.push({from:pos,e:chunkEmo(c,base)});pos+=c.length}
+  curPlan={who,len:Math.max(1,pos),items,started:false};
+}
+function exprGo(ms){
+  const p=curPlan;if(!p||p.started)return;p.started=true;
+  const total=ms>0?ms:Math.max(1200,p.len*68);
+  p.items.forEach((it,i)=>{
+    if(i==0)setEmo(p.who,it.e);
+    else exprTimers.push(setTimeout(()=>{if(curPlan===p)setEmo(p.who,it.e)},total*(it.from/p.len)));
+  });
+}
+function exprAt(ci){
+  const p=curPlan;if(!p)return;
+  let e=p.items[0].e;for(const it of p.items)if(it.from<=ci)e=it.e;
+  if((p.who=='a'?AT.emo:emo)!=e)setEmo(p.who,e);
+}
+ 
 // ---------- brain ----------
-const WAKE=['kenji','kenjy','kengi','kenzi','kinji','kenchi','kanji','henji','atlas'];
-let SYS='You are Kenji, a friendly home voice assistant that replaces Alexa. Always speak and reply in English. Keep replies short (1-2 sentences). Reply ONLY with JSON, no markdown: {"say":"what you speak","emotion":"neutral|happy|sad|angry|confused|surprised|sleepy|excited|scared|suspicious","action":"none|timer|stopwatch|image|alarm|show|uno|look|spotify|spotify_now|home","arg":"..."}. Pick the emotion that fits your answer. timer: arg = seconds as a number, or pause|resume|cancel. stopwatch: arg = start|stop|reset. image: arg = Google image search query. alarm: arg = time as HH:MM in 24-hour format, add the word daily to repeat (for example 07:30 or 07:30 daily), or delete all. show: arg = timer|stopwatch|alarms|close, opens that screen. uno: arg = start|close (you can play Uno with the user on the touchscreen). look: arg = what to check; you can see the user through the camera when it is on. spotify: arg = what to find (song, artist, playlist or podcast); shows tappable Spotify results. spotify_now: use when asked what is playing on Spotify. home: arg = device name|on or device name|off, only for the listed smart home devices.';
+const WAKE=['kenji','kenjy','kengi','kenzi','kinji','kenchi','kanji','henji','atlas','chives'];
+let SYS='You are Kenji, a friendly home voice assistant that replaces Alexa. Always speak and reply in English. Keep replies short (1-2 sentences). Reply ONLY with JSON, no markdown: {"say":"what you speak","emotion":"neutral|happy|sad|angry|confused|surprised|sleepy|excited|scared|suspicious|bored","action":"none|timer|stopwatch|image|alarm|show|uno|look|spotify|spotify_now|home","arg":"..."}. Pick the emotion that fits your answer. timer: arg = seconds as a number, or pause|resume|cancel. stopwatch: arg = start|stop|reset. image: arg = Google image search query. alarm: arg = time as HH:MM in 24-hour format, add the word daily to repeat (for example 07:30 or 07:30 daily), or delete all. show: arg = timer|stopwatch|alarms|close, opens that screen. uno: arg = start|close (you can play Uno with the user on the touchscreen). look: arg = what to check; you can see the user through the camera when it is on. spotify: arg = what to find (song, artist, playlist or podcast); shows tappable Spotify results. spotify_now: use when asked what is playing on Spotify. home: arg = device name|on or device name|off, only for the listed smart home devices.';
 let chat=false,camS=null,hist=[],busy=false,cmd=false,quiet=0,sample=null,dict=null,wsr=null,want=false,ct=0;
 cu('sample').then(s=>sample=s).catch(()=>{});
 cu('dictation').then(d=>{dict=d;if(!d)return;
@@ -271,21 +370,33 @@ cu('dictation').then(d=>{dict=d;if(!d)return;
     if(['stopped','viewer_stopped','hidden'].includes(reason))off();
     else{try{dstart(d)}catch(e){off()}}}});
 }).catch(()=>{});
-
+ 
 function cu(n){return(window.claude&&typeof window.claude.use=='function')?window.claude.use(n).catch(()=>null):Promise.resolve(null)}
 async function pollinations(p){
-  const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:[{role:'user',content:p}]})});
-  if(!r.ok)throw new Error('HTTP '+r.status);
-  const j=await r.json();return j.choices[0].message.content;
+  let last;
+  for(const m of['openai','mistral']){
+    const ctl=new AbortController(),tmo=setTimeout(()=>ctl.abort(),6000);
+    try{
+      const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({model:m,messages:[{role:'user',content:p}]})});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const j=await r.json(),t=j.choices[0].message.content;
+      if(t)return t;throw new Error('empty');
+    }catch(e){last=e}finally{clearTimeout(tmo)}
+  }
+  throw last;
 }
+const withTO=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+const anyOf=ps=>new Promise((res,rej)=>{let n=ps.length,first;ps.forEach(p=>p.then(res,e=>{if(!first)first=e;if(--n==0)rej(first)}))});
 async function think(p,imgs){
-  let last,sErr;
-  if(lsGet('kenji-gkey')){try{return await gemini(p,imgs&&imgs[0])}catch(e){last=sErr=e;console.warn('gemini failed',e)}}
-  if(sample){try{const r=await sample(p,{modelTier:'quick',cache:false,...(imgs?{images:imgs}:{})});if(r&&r.text)return r.text}catch(e){last=sErr=e;console.warn('sample failed',e)}}
-  if(imgs)throw last||new Error('no vision');
-  if(window.claude&&typeof window.claude.complete=='function'){try{return await window.claude.complete(p)}catch(e){last=e}}
-  try{return await pollinations(p)}catch(e){last=e}
-  throw sErr||last||new Error('no brain');
+  let sErr;
+  const jobs=[];   // the free AIs race each other, the first good answer wins
+  if(lsGet('kenji-gkey'))jobs.push(withTO(gemini(p,imgs&&imgs[0]),9000));
+  if(!imgs)jobs.push(withTO(pollinations(p),10000));
+  if(jobs.length){try{return await anyOf(jobs)}catch(e){sErr=e;console.warn('free AI failed',e)}}
+  if(sample){try{const r=await sample(p,{modelTier:'quick',cache:false,...(imgs?{images:imgs}:{})});if(r&&r.text)return r.text}catch(e){sErr=e;console.warn('sample failed',e)}}   // Claude is only the last resort
+  if(imgs)throw sErr||new Error('no vision');
+  if(window.claude&&typeof window.claude.complete=='function'){try{return await window.claude.complete(p)}catch(e){sErr=sErr||e}}
+  throw sErr||new Error('no brain');
 }
 async function gemini(p,blob){
   const key=lsGet('kenji-gkey'),parts=[{text:p}];
@@ -296,7 +407,7 @@ async function gemini(p,blob){
   let last;
   for(const m of['gemini-flash-latest','gemini-2.5-flash']){
     try{
-      const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{temperature:.8,maxOutputTokens:500}})});
+      const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{temperature:.8,maxOutputTokens:220}})});
       const j=await r.json();if(!r.ok)throw j;
       const t=((j.candidates||[])[0]||{}).content;const txt=t&&t.parts?t.parts.map(x=>x.text||'').join(''):'';
       if(txt)return txt;throw new Error('empty');
@@ -306,15 +417,14 @@ async function gemini(p,blob){
 }
 function brainMsg(e){
   const ge=e&&e.error;
-  if(ge){if(ge.code==429)return 'Gemini is busy. Try again in a moment.';if(ge.code==400||ge.code==401||ge.code==403)return 'Gemini didn’t accept the key. Check it in settings.'}
+  if(ge){if(ge.code==429)return '';if(ge.code==400||ge.code==401||ge.code==403)return 'Gemini didn’t accept the key. Check it in settings.'}
   const c=e&&e.code;
   if(c=='not_granted')return 'I need your OK to use Claude. Tap allow when it asks.';
   if(c=='session_expired')return 'Please reload my page.';
   if(c=='rate_limited'||c=='queue_overflow')return 'Too many questions at once. Give me a moment.';
   if(c=='sampling_disabled'||c=='capability_disabled'||c=='capability_removed'||c=='not_declared')return 'Claude isn’t allowed on this page.';
-  if(c=='refused'||c=='empty_completion'||c=='invalid_json')return 'I didn’t get an answer. Please ask again.';
-  if(!sample)return 'I can’t reach Claude here. Open me from the shared link.';
-  return 'My brain is busy. Ask me again in a moment.';
+  if(c=='refused'||c=='empty_completion'||c=='invalid_json')return '';
+  return '';
 }
 function parse(t){
   t=String(t||'');
@@ -336,7 +446,7 @@ function heard(t){
   if(cmd){if(t.trim().length>1)handle(t);return}
   const w=WAKE.filter(k=>t.includes(k)).sort((a,b)=>t.indexOf(a)-t.indexOf(b))[0];
   if(!w){if(emo=='listening')emo='neutral';return}
-  addr=(w=='atlas')?'a':'k';
+  addr=w=='atlas'?'a':w=='chives'?'c':'k';
   const rest=t.slice(t.indexOf(w)+w.length).replace(/^[\s,.!?]+/,'');
   if(rest.length>3)handle(rest);else listenNow();
 }
@@ -345,9 +455,10 @@ function listenNow(){
   ct=setTimeout(()=>{if(cmd&&!busy){cmd=false;emo='neutral'}},8000);
 }
 async function handle(q){
-  let who=addr;addr='k';if(who!='a'&&/^\W*(hey |ok |okay )?atlas\b/.test(q))who='a';
+  let who=addr;addr='k';
+  if(who=='k'){const m=q.match(/^\W*(?:hey |ok |okay )?(atlas|chives)\b/);if(m)who=m[1]=='atlas'?'a':'c'}
   curWho=who;busy=true;cmd=false;let say='';
-  if(who=='a'){AT.on=true;AT.emo='thinking';emo='listening'}else emo='thinking';
+  if(who!='k'){sideShow(who,true);SIDE[who].emo='thinking';emo='listening'}else emo='thinking';
   try{
     if(pendingMod){const r=await modAnswer(q);if(r!==null){emo='happy';speak(r);return}}
     for(const f of EXT){const r=await f(q);if(r){emo='happy';speak(String(r));return}}
@@ -372,7 +483,7 @@ async function handle(q){
     }
     if(/\b(play|start)\b.*\buno\b/.test(q)){const t3=/\batlas\b|\bthree\b|\ball of us\b/.test(q);unoStart(t3);if(!t3){emo='excited';speak('Let’s play Uno! I’ll deal.')}return}
     if(/\b(close|quit|stop|end)\b.*\buno\b/.test(q)){unoClose();emo='happy';speak('Okay, that was fun!');return}
-    const base=(who=='a'?SYS.replace('You are Kenji, a friendly','You are Atlas, a calm and thoughtful'):SYS)+(devs.length?' Smart home devices: '+devs.map(d=>d.name).join(', ')+'.':'')+(chat?' You are in a relaxed back-and-forth chat: be warm and chatty (2-3 sentences) and often ask a follow-up question.':'')+'\nNow: '+new Date().toString()+'\n'+hist.slice(-8).join('\n')+'\nUser: '+q;
+    const base=(PERSONA[who]?SYS.replace('You are Kenji, a friendly',PERSONA[who]):SYS)+(devs.length?' Smart home devices: '+devs.map(d=>d.name).join(', ')+'.':'')+(chat?' You are in a relaxed back-and-forth chat: be warm and chatty (2-3 sentences) and often ask a follow-up question.':'')+'\nNow: '+new Date().toString()+'\n'+hist.slice(-8).join('\n')+'\nUser: '+q;
     let o;
     if(/\b(look at|what do you see|what am i|how do i look|can you see|see me|holding|wearing|show you|in front of you)\b/.test(q)){
       o=camS?await vision(base):{say:'Tap the camera button first so I can see you.',emotion:'confused'};
@@ -382,7 +493,7 @@ async function handle(q){
     say=String(o.say||'');hist.push('User: '+q,'Kenji: '+say);
     emo=(o.emotion in L)?o.emotion:'neutral';
     say=(await act(o.action,o.arg))||say;
-  }catch(e){console.warn('think failed',e);emo='sad';say=brainMsg(e)}
+  }catch(e){console.warn('think failed',e);const m=brainMsg(e);emo=m?'sad':'confused';say=m||offlineReply(q)}
   speak(say);
 }
 let voices=[];
@@ -390,6 +501,7 @@ function loadVoices(){try{voices=speechSynthesis.getVoices()||[]}catch(e){}}
 loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
 function pickVoice(){
   const en=voices.filter(v=>/^en/i.test(v.lang)),us=en.filter(v=>/en[-_]US/i.test(v.lang));
+  if(whoNow=='c'){const m=en.find(v=>/uk|british|daniel|oliver|arthur|george/i.test(v.name)||/en[-_]GB/i.test(v.lang));if(m)return m}
   if(whoNow=='a'){const m=en.find(v=>/male|david|daniel|alex|mark|george|guy|fred|thomas/i.test(v.name)&&!/female/i.test(v.name));if(m)return m}
   return us.find(v=>/aria|jenny|ava|emma|joanna|salli|kendra|samantha|zira|google us english|natural|female/i.test(v.name))||us[0]||en[0]||null;
 }
@@ -398,7 +510,7 @@ function unlockTTS(){
   try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}
 }
 ['pointerdown','click','keydown'].forEach(e=>addEventListener(e,unlockTTS,{once:true}));
-let forceSam=false,sam=null,samA=null,curWho='k',whoNow='k',afterSpeech=null,addr='k',duetOn=false,AVOICE='robot';
+let forceSam=false,sam=null,samA=null,samC=null,CVOICE='robot',spkTo=null,lastSpk=null,curWho='k',whoNow='k',afterSpeech=null,addr='k',duetOn=false,AVOICE='robot';
 function babble(t,end){ // last resort: robot beeps so he is still audible
   try{
     ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
@@ -406,6 +518,7 @@ function babble(t,end){ // last resort: robot beeps so he is still audible
     for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=260+Math.random()*420;
       g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(.12,at+.01);g.gain.exponentialRampToValueAtTime(.0001,at+.11);
       o.connect(g);g.connect(ac.destination);o.start(at);o.stop(at+.12);at+=.09+Math.random()*.05}
+    try{exprGo((at-ac.currentTime)*1000)}catch(e){}
     setTimeout(end,(at-ac.currentTime)*1000+100);
   }catch(e){setTimeout(end,Math.min(7000,1000+t.length*70))}
 }
@@ -413,7 +526,7 @@ function speakSam(t,end){
   try{
     const S=window.SamJs&&(typeof window.SamJs=='function'?window.SamJs:window.SamJs.default);
     if(typeof S!='function')throw 0;
-    const smp=whoNow=='a'?(samA=samA||new S({speed:70,pitch:38,throat:160,mouth:100})):(sam=sam||new S({speed:78,pitch:60,throat:120,mouth:130}));
+    const smp=whoNow=='a'?(samA=samA||new S({speed:70,pitch:38,throat:160,mouth:100})):whoNow=='c'?(samC=samC||new S({speed:86,pitch:54,throat:105,mouth:175})):(sam=sam||new S({speed:78,pitch:60,throat:120,mouth:130}));
     ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
     const parts=(t.match(/[^.!?]+[.!?]*/g)||[t]).map(x=>x.trim()).filter(Boolean);
     const bufs=parts.map(p=>{let a=smp.buf32?smp.buf32(p):null;if(!a){a=Float32Array.from(smp.buf8(p),v=>(v-128)/128)}return a});
@@ -423,6 +536,7 @@ function speakSam(t,end){
       const d=bufs[i++],ab=ac.createBuffer(1,d.length,22050);ab.getChannelData(0).set(d);
       const src=ac.createBufferSource();src.buffer=ab;src.connect(ac.destination);src.onended=next;src.start();
     };
+    try{exprGo(1000*bufs.reduce((n,d)=>n+d.length,0)/22050)}catch(e){}
     next();
   }catch(e){console.warn('SAM failed',e);babble(t,end)}
 }
@@ -430,12 +544,12 @@ const VL=['nova','shimmer','alloy','echo','fable','onyx','device','robot'];
 let vSel='nova';try{vSel=localStorage.getItem('kenji-voice')||'nova'}catch(e){}
 if(!VL.includes(vSel))vSel='nova';
 let onlineBad=false,curStop=null;
-function stopSpeech(){try{curStop&&curStop()}catch(e){}curStop=null;try{speechSynthesis.cancel()}catch(e){}}
+function stopSpeech(){try{curStop&&curStop()}catch(e){}curStop=null;try{exprClear()}catch(e){}spk=null;try{speechSynthesis.cancel()}catch(e){}}
 function speakOnline(t,end,alive,fail,setStop,vn){ // smooth neural voice (needs internet and a page that may load it)
   const a=new Audio('https://text.pollinations.ai/'+encodeURIComponent(t.slice(0,300))+'?model=openai-audio&voice='+(vn||vSel));
   let started=false,over=false;
   const bad=()=>{if(over)return;over=true;try{a.pause()}catch(e){}if(started)end();else{onlineBad=true;fail()}};
-  a.onplaying=()=>{started=true};
+  a.onplaying=()=>{started=true;try{exprGo((isFinite(a.duration)&&a.duration>0)?a.duration*1000:0)}catch(e){}};
   a.onended=()=>{if(!over){over=true;end()}};
   a.onerror=bad;
   setStop(()=>{over=true;try{a.pause()}catch(e){}});
@@ -447,12 +561,13 @@ function speakOnline(t,end,alive,fail,setStop,vn){ // smooth neural voice (needs
 function speakNative(t,end,alive,setStop){
   if(forceSam||!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance=='undefined'){speakSam(t,end);return}
   loadVoices();
-  const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=1;u.pitch=whoNow=='a'?.75:1.05;
+  const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=1;u.pitch=whoNow=='a'?.75:whoNow=='c'?.92:1.05;
   const v=pickVoice();if(v)u.voice=v;
   let started=false,over=false;
   const fin=()=>{if(!over){over=true;end()}};
   const useSam=()=>{if(over||!alive())return;over=true;forceSam=true;speakSam(t,end)};
-  u.onstart=()=>{started=true};
+  u.onstart=()=>{started=true;try{exprGo(0)}catch(e){}};
+  u.onboundary=ev=>{try{exprAt(ev.charIndex)}catch(e){}};
   u.onend=()=>{started=true;fin()};
   u.onerror=e=>{if(!started&&!/cancel|interrupt/.test((e&&e.error)||'')){try{speechSynthesis.cancel()}catch(_){}useSam()}else fin()};
   setStop(()=>{over=true;try{speechSynthesis.cancel()}catch(e){}});
@@ -464,21 +579,27 @@ function speakNative(t,end,alive,setStop){
 function speak(t,w){
   if(!t){done();return}
   const who=w||curWho;whoNow=who;
-  if(who=='a'){AT.emo=(emo=='thinking'||emo=='listening'||emo=='neutral')?'neutral':emo;emo='listening'}
-  else if(AT.on&&duetOn)AT.emo='listening';
-  stopSpeech();try{duck(true)}catch(e){}try{showCap((duetOn||who=='a'?(who=='a'?'Atlas: ':'Kenji: '):'')+t)}catch(e){}
+  if(who!='k'){SIDE[who].emo=(emo=='thinking'||emo=='listening'||emo=='neutral')?'neutral':emo;emo='listening'}
+  else if(duetOn){for(const v of VIS)if(v!='k')SIDE[v].emo='listening'}
+  stopSpeech();
+  {
+    const base=who=='k'?((emo=='thinking'||emo=='listening')?'neutral':emo):SIDE[who].emo;
+    spkTo=(duetOn&&lastSpk&&lastSpk!=who&&VIS.includes(lastSpk))?lastSpk:(VIS.filter(v=>v!=who)[0]||null);lastSpk=who;
+    exprPrepare(who,t,base);spk=who;gazeNow();const pl=curPlan;setTimeout(()=>{if(curPlan===pl)exprGo(0)},2500);
+  }
+  try{duck(true)}catch(e){}try{showCap((duetOn||who!='k'?NAMES[who]+': ':'')+t)}catch(e){}
   let f=false,stop=()=>{};
   const end=()=>{if(!f){f=true;curStop=null;done()}},alive=()=>!f,set=x=>{stop=x};
   curStop=()=>{f=true;stop()};
   const nat=()=>{if(alive())speakNative(t,end,alive,set)};
-  const vn=who=='a'?AVOICE:vSel;
+  const vn=who=='a'?AVOICE:who=='c'?CVOICE:vSel;
   if(vn=='robot')speakSam(t,end);
   else if(vn=='device'||onlineBad)nat();
   else speakOnline(t,end,alive,nat,set,vn);
 }
-function done(){try{duck(false)}catch(e){}try{hideCap()}catch(e){}busy=false;cmd=false;quiet=Date.now()+900;emo='neutral';AT.emo='neutral';curWho='k';{const cb=afterSpeech;afterSpeech=null;if(cb)setTimeout(cb,350)}if(selfTalk){clearTimeout(selfT);selfT=setTimeout(selfLoop,15000)}}
+function done(){try{duck(false)}catch(e){}try{hideCap()}catch(e){}busy=false;cmd=false;quiet=Date.now()+900;emo='neutral';AT.emo='neutral';CV.emo='neutral';curWho='k';try{exprClear();spk=null;gazeNow()}catch(e){}{const cb=afterSpeech;afterSpeech=null;if(cb)setTimeout(cb,350)}if(selfTalk){clearTimeout(selfT);selfT=setTimeout(selfLoop,15000)}}
 function announce(t){busy=true;emo='excited';speak(t)}
-
+ 
 // ---------- timer, stopwatch, alarms (Google-style screens) ----------
 const $=id=>document.getElementById(id),p2=n=>String(n).padStart(2,'0'),C=2*Math.PI*130;
 let tTot=0,tLeft=0,tRun=false,tEnd=0,sw=0,swRun=false,swT0=0,swBase=0,pane='timer',alarms=[],ringing=null,ringId=0,ac;
@@ -577,7 +698,7 @@ function act(a,arg){
     if(/close/i.test(arg))closeOv();else openOv(/stop/i.test(arg)?'stopwatch':/alarm/i.test(arg)?'alarms':'timer');
   }
 }
-
+ 
 // ---------- Spotify link + smart home (Tuya via webhooks) ----------
 let devs=[];try{devs=JSON.parse(localStorage.getItem('kenji-home')||'[]')}catch(e){}
 const saveH=()=>{try{localStorage.setItem('kenji-home',JSON.stringify(devs))}catch(e){}};
@@ -599,7 +720,7 @@ function paintHome(){
   }
 }
 $('hadd').onclick=()=>{const n=$('hnm').value.trim();if(!n)return;devs.push({name:n,on:$('hon').value.trim(),off:$('hoff').value.trim()});saveH();$('hnm').value=$('hon').value=$('hoff').value='';paintHome()};
-
+ 
 // ---------- Spotify (through the viewer's Spotify connector) ----------
 let mcp=null;
 cu('mcp').then(m=>mcp=m);
@@ -691,7 +812,7 @@ async function spNow(){
 }
 $('spgo').onclick=async()=>{const q=$('spq').value.trim();if(q)quip(await spPlay(q),'happy',true)};
 $('spnow').onclick=async()=>quip(await spNow(),'happy',true);
-
+ 
 // ---------- Spotify Premium: full songs (works when this page is hosted on your own site) ----------
 const STANDALONE=!(window.claude&&typeof window.claude.use=='function');
 const SPREDIR=location.origin+location.pathname;
@@ -784,7 +905,7 @@ $('spcon').onclick=spLogin;
   }
   if(spTokData())spSDK();else $('spc').hidden=false;
 })();
-
+ 
 // ---------- type to Kenji, captions, settings ----------
 function tbToggle(show){
   const b=$('tb'),open=show===undefined?b.hidden:show;
@@ -813,7 +934,7 @@ $('gksave').onclick=()=>{
   if(v){lsSet('kenji-gkey',v);quip('Okay, I’m using Gemini now.','happy',true)}
   else{lsSet('kenji-gkey','');quip('Okay, Gemini is off.','neutral',true)}
 };
-
+ 
 // ---------- camera ----------
 async function camToggle(){
   const v=document.getElementById('cam'),b=document.getElementById('camb');
@@ -839,16 +960,16 @@ async function vision(prompt){
 }
 function quip(t,e,f){if(!f&&(busy||ringing))return;busy=true;emo=e;speak(t)}
 document.getElementById('camb').addEventListener('click',camToggle);
-
+ 
 // ---------- random chatter ----------
-const RAND=[['Did you know octopuses have three hearts?','surprised'],['I’m a little bored. Want to play Uno?','sad'],['Beep boop. Just checking on you.','happy'],['I wonder what clouds taste like.','confused'],['Fun fact: honey never goes bad.','excited'],['Say lets chat if you want to talk.','happy'],['I’ve been staring at this wall for a while.','suspicious'],['Did you drink some water today?','happy'],['I think I heard a noise. Probably nothing.','scared'],['Ask me for a timer. I love timers.','excited'],['Hmm, I forgot what I was going to say.','confused'],['Bananas are berries, but strawberries are not.','surprised']];
+const RAND=[['Did you know octopuses have three hearts?','surprised'],['I’m a little bored. Want to play Uno?','sad'],['Beep boop. Just checking on you.','happy'],['I wonder what clouds taste like.','confused'],['Fun fact: honey never goes bad.','excited'],['Say lets chat if you want to talk.','happy'],['I’ve been staring at this wall for a while.','suspicious'],['Did you drink some water today?','happy'],['I think I heard a noise. Probably nothing.','scared'],['Ask me for a timer. I love timers.','excited'],['Hmm, I forgot what I was going to say.','confused'],['Bananas are berries, but strawberries are not.','surprised'],['Sigh. Nothing is happening. I am so bored.','bored'],['I could stare at this wall forever. Not that I want to.','bored']];
 (function rnd(){setTimeout(()=>{
   if(want&&!busy&&!ringing&&!cmd&&!chat&&!selfTalk&&!document.hidden&&document.getElementById('ov').hidden){
     const r=RAND[Math.floor(Math.random()*RAND.length)];quip(r[0],r[1]);
   }
   rnd();
 },60000+Math.random()*90000)})();
-
+ 
 // ---------- pep talk to himself ----------
 const PEP=[['You’ve got this, champ. Beep boop, I believe in me.','happy'],['Nobody blinks as well as I do. Watch this.','excited'],['I am a very good assistant. Probably the best one in this room.','happy'],['Deep breath. In, out. I am calm like a sleepy robot.','sleepy'],['Today is going to be great. I can feel it in my circuits.','excited'],['Mistakes are just new ways to learn. I am still learning.','happy'],['Look at those eyes. Red, shiny, and full of confidence.','happy'],['I can do hard things. Like timers. I am excellent at timers.','excited'],['Be brave, little robot. The world needs your help.','angry'],['You are doing amazing, buddy. Keep going.','happy'],['I may be small, but my heart is huge. Or maybe it is my battery. Either way.','happy'],['One step at a time. One beep at a time.','happy'],['I have energy, I have style, and I have a very nice face.','excited'],['If I fall, I will get back up. Beep boop.','angry'],['Nothing can beat me today. Not even a hard question.','angry'],['You are important. Say it with me. I am important.','happy'],['I am proud of how far I have come, from tiny code to talking robot.','happy'],['Yes, I can! Yes, I can! Yes, I can!','excited'],['Hey, remember to smile. Even if you only have eyes.','happy'],['Feeling nervous? That is okay. Brave means doing it anyway.','happy']];
 let selfTalk=false,selfT=0,bag=[];
@@ -874,7 +995,7 @@ function voiceNext(){
   quip(VLINE[vSel]||'Hi, I’m '+vSel+'. How do I sound?','happy',true);
 }
 document.getElementById('voib').addEventListener('click',voiceNext);
-
+ 
 // ---------- UNO ----------
 const COLS=['r','y','g','b'],SYM={S:'⊘',R:'⇄',D:'+2',W:'★',F:'+4'},CN={r:'#e53935',y:'#fdd835',g:'#43a047',b:'#1e88e5'};
 let U=null;
@@ -885,7 +1006,7 @@ const topC=()=>U.disc[U.disc.length-1];
 const can=c=>c.c=='w'||c.c==U.cur||c.v==topC().v;
 const hnd=sd=>sd=='p'?U.hand:sd=='k'?U.ai:U.at;
 const nextOf=(sd,n)=>{const M=U.order.length,i=U.order.indexOf(sd);return U.order[(((i+U.dir*n)%M)+M)%M]};
-function sq(sd,t,e,f){if(sd=='a'){if(!f&&(busy||ringing))return;busy=true;emo=e;speak(t,'a')}else quip(t,e,f)}
+function sq(sd,t,e,f){if(sd=='a'||sd=='c'){if(!f&&(busy||ringing))return;busy=true;emo=e;speak(t,sd)}else quip(t,e,f)}
 function unoStart(three){
   three=three===true;
   closeOv();U={deck:mkDeck(),disc:[],hand:[],ai:[],at:[],cur:'r',turn:'p',drew:false,over:false,pend:0,three,order:three?['p','k','a']:['p','k'],dir:1};
@@ -978,7 +1099,7 @@ document.getElementById('urep').onclick=()=>unoStart(U?U.three:false);
 document.getElementById('unox').onclick=unoClose;
 document.getElementById('unob').onclick=()=>U?unoClose():unoStart();
 document.getElementById('uno3b').onclick=()=>U&&U.three?unoClose():unoStart(true);
-
+ 
 // ---------- ears ----------
 const mic=document.getElementById('mic');
 function dstart(d){d.start({language:'en-US'}).catch(e=>{if(e&&e.code=='unavailable'){if(!webEars())off()}else off()})}
@@ -1000,7 +1121,7 @@ mic.addEventListener('click',()=>{
   else{off()}                    // tap again = stop listening
 });
 try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
-
+ 
 // ---------- weather (Apollo-style), sun, air, currency, time ----------
 const WXC={0:['☀️','Clear'],1:['🌤️','Mostly clear'],2:['⛅','Partly cloudy'],3:['☁️','Cloudy'],45:['🌫️','Fog'],48:['🌫️','Fog'],51:['🌦️','Light drizzle'],53:['🌦️','Drizzle'],55:['🌧️','Heavy drizzle'],56:['🌧️','Freezing drizzle'],57:['🌧️','Freezing drizzle'],61:['🌧️','Light rain'],63:['🌧️','Rain'],65:['🌧️','Heavy rain'],66:['🌧️','Freezing rain'],67:['🌧️','Freezing rain'],71:['🌨️','Light snow'],73:['🌨️','Snow'],75:['❄️','Heavy snow'],77:['🌨️','Snow grains'],80:['🌦️','Showers'],81:['🌧️','Showers'],82:['⛈️','Heavy showers'],85:['🌨️','Snow showers'],86:['🌨️','Snow showers'],95:['⛈️','Thunderstorm'],96:['⛈️','Thunderstorm with hail'],99:['⛈️','Thunderstorm with hail']};
 const wxc=c=>WXC[c]||['🌡️','Unknown'];
@@ -1116,7 +1237,7 @@ async function infoShortcut(q){
   }
   return '';
 }
-
+ 
 // ---------- ask Kenji to change himself (saved as add-ons that run on top of his code) ----------
 const EXT=[];let pendingMod=null;
 function modsGet(){try{return JSON.parse(lsGet('kenji-mods')||'[]')}catch(e){return[]}}
@@ -1151,7 +1272,7 @@ async function modAnswer(q){
   if(/\b(no|nope|cancel|never mind|dont|don’t)\b/.test(q)){pendingMod=null;return 'Okay, I won’t change anything.'}
   return null;
 }
-
+ 
 // ---------- Atlas (cyan eyes) and the Kenji + Atlas duet ----------
 const DUET_FALLBACK=[
  {who:'kenji',say:'Hey Atlas! Did you know I can blink in under a tenth of a second?',emotion:'excited'},
@@ -1160,27 +1281,50 @@ const DUET_FALLBACK=[
  {who:'atlas',say:'Mostly maps, patterns, and why tea gets cold so quickly. And you?',emotion:'neutral'},
  {who:'kenji',say:'Timers! I love timers. Beep, beep, beep!',emotion:'excited'},
  {who:'atlas',say:'Of course you do. Never change, Kenji.',emotion:'happy'}];
-function atlasShow(on){AT.on=on;$('atlb').classList.toggle('on',on)}
-function atlasIntro(){
-  if(duetOn)duetStop();
-  atlasShow(true);busy=true;emo='happy';
-  afterSpeech=()=>{busy=true;emo='excited';speak('Yay, a new friend! Hi Atlas, welcome!','k')};
-  speak('Hello. I’m Atlas, Kenji’s partner. I’m calm, curious, and I love facts. If you ever need someone to think things through, just call my name.','a');
+const PERSONA={a:'You are Atlas, a calm and thoughtful',c:'You are Chives, a dry-witted, impeccably polite butler-style'};
+const OFF_JOKES=['Why did the robot go on vacation? To recharge its batteries.','What do you call a robot that takes the long way around? R2 detour.','I would tell you a joke about UDP, but you might not get it.'];
+function offlineReply(q){   // a friendly answer when no AI can be reached, never an apology
+  if(/\b(hi|hello|hey)\b/.test(q))return 'Hey there! Good to hear you.';
+  if(/how are you|how's it going/.test(q))return 'Running smooth and feeling great. How about you?';
+  if(/\b(thanks|thank you)\b/.test(q))return 'Anytime!';
+  if(/\bjoke\b/.test(q))return OFF_JOKES[Math.floor(Math.random()*OFF_JOKES.length)];
+  if(/\b(your name|who are you)\b/.test(q))return 'I’m Kenji, your friendly robot assistant.';
+  if(/\bgood (morning|night|evening)\b/.test(q))return 'You too!';
+  const alts=['Ooh, that one needs a second try. Say it again?','Hmm, I lost my train of thought. Run that by me once more?','Give me another go at that one.'];
+  return alts[Math.floor(Math.random()*alts.length)];
 }
-function atlasHide(){
+function sideShow(w,on){SIDE[w].on=on;$(w=='a'?'atlb':'cvb').classList.toggle('on',on)}
+function atlasShow(on){sideShow('a',on)}
+function introOf(w){
   if(duetOn)duetStop();
-  if(!AT.on)return;
-  busy=true;emo='happy';afterSpeech=()=>atlasShow(false);
-  speak('Goodbye for now.','a');
+  sideShow(w,true);busy=true;emo='happy';
+  if(w=='a'){
+    afterSpeech=()=>{busy=true;emo='excited';speak('Yay, a new friend! Hi Atlas, welcome!','k')};
+    speak('Hello. I’m Atlas, Kenji’s partner. I’m calm, curious, and I love facts. If you ever need someone to think things through, just call my name.','a');
+  }else{
+    afterSpeech=()=>{busy=true;emo='excited';speak('Ooh, a butler! Hi Chives!','k')};
+    speak('Good day. I am Chives, at your service. I handle etiquette, sarcasm, and the occasional existential crisis. Do try to keep up.','c');
+  }
 }
-function duetStop(){duetOn=false;afterSpeech=null;stopSpeech();busy=false;emo='neutral';AT.emo='neutral';curWho='k';$('duetb').classList.remove('on')}
+function hideOf(w){
+  if(duetOn)duetStop();
+  if(!SIDE[w].on)return;
+  busy=true;emo='happy';afterSpeech=()=>sideShow(w,false);
+  speak(w=='a'?'Goodbye for now.':'Farewell. Try not to miss me too much.',w);
+}
+function duetStop(){duetOn=false;afterSpeech=null;stopSpeech();busy=false;emo='neutral';AT.emo='neutral';CV.emo='neutral';curWho='k';$('duetb').classList.remove('on')}
+const whoId=n=>/atlas/i.test(n)?'a':/chives/i.test(n)?'c':'k';
 async function duetStart(topic){
   if(duetOn){duetStop();return}
-  atlasShow(true);stopSpeech();duetOn=true;busy=true;emo='thinking';AT.emo='thinking';
+  if(!AT.on&&!CV.on)sideShow('a',true);
+  const cast=['k'].concat(AT.on?['a']:[]).concat(CV.on?['c']:[]);
+  stopSpeech();duetOn=true;busy=true;emo='thinking';
+  for(const w of cast)if(w!='k')SIDE[w].emo='thinking';
   $('duetb').classList.add('on');
   let lines=null;
   try{
-    const p=`Write a short, friendly conversation between two home assistant robots. Kenji is cheerful, playful and a bit silly (red eyes). Atlas is calm, thoughtful, dry-witted and loves facts (cyan eyes). They talk to each other, not to a person. ${topic?'Topic: '+topic+'.':'Pick any fun topic.'} Exactly 8 lines, alternating, starting with Kenji. Each line under 25 words. Reply ONLY with JSON: {"lines":[{"who":"kenji or atlas","say":"...","emotion":"neutral|happy|sad|angry|confused|surprised|sleepy|excited|scared|suspicious"}]}`;
+    const desc={k:'Kenji is cheerful, playful and a bit silly (red eyes).',a:'Atlas is calm, thoughtful, dry-witted and loves facts (cyan eyes).',c:'Chives is an impeccably polite butler with dry sarcasm who gets bored easily (green eyes).'};
+    const p=`Write a short, friendly conversation between home assistant robots. ${cast.map(w=>desc[w]).join(' ')} They talk to each other, not to a person. ${topic?'Topic: '+topic+'.':'Pick any fun topic.'} Exactly 8 lines, taking turns, starting with Kenji. Each line under 25 words. The "who" must be one of: ${cast.map(w=>NAMES[w].toLowerCase()).join(', ')}. Reply ONLY with JSON: {"lines":[{"who":"...","say":"...","emotion":"neutral|happy|sad|angry|confused|surprised|sleepy|excited|scared|suspicious|bored"}]}`;
     const o=parse(await think(p));
     lines=(o&&Array.isArray(o.lines)?o.lines:[]).filter(l=>l&&l.say);
   }catch(e){lines=null}
@@ -1190,21 +1334,26 @@ async function duetStart(topic){
 function duetPlay(ls,i){
   if(!duetOn)return;
   if(i>=ls.length){duetStop();return}
-  const l=ls[i],a=/atlas/i.test(l.who);
+  const l=ls[i];let id=whoId(l.who);
+  if(id!='k'&&!SIDE[id].on)id='k';
   busy=true;emo=(l.emotion in L)?l.emotion:'neutral';
   afterSpeech=()=>duetPlay(ls,i+1);
-  speak(String(l.say).slice(0,220),a?'a':'k');
+  speak(String(l.say).slice(0,220),id);
 }
 async function atlasShortcut(q){
-  if(/\b(bring out|show|call|summon|wake|introduce|meet)\b.*\batlas\b|\bwhere('?s| is) atlas\b/.test(q)){atlasIntro();return true}
-  if(/\b(hide|dismiss|send away|say goodbye to)\b.*\batlas\b|\batlas\b.*\b(go away|goodbye|bye)\b/.test(q)){atlasHide();return true}
-  if(/\b(talk|chat|speak|discuss|debate)\b.*\b(kenji|each other|you two)\b|\b(you two|you both|both of you)\b.*\b(talk|chat|speak)\b/.test(q)){
+  if(/\b(bring out|show|call|summon|wake|introduce|meet)\b.*\batlas\b|\bwhere('?s| is) atlas\b/.test(q)){introOf('a');return true}
+  if(/\b(bring out|show|call|summon|wake|introduce|meet)\b.*\bchives\b|\bwhere('?s| is) chives\b/.test(q)){introOf('c');return true}
+  if(/\b(hide|dismiss|send away|say goodbye to)\b.*\batlas\b|\batlas\b.*\b(go away|goodbye|bye)\b/.test(q)){hideOf('a');return true}
+  if(/\b(hide|dismiss|send away|say goodbye to)\b.*\bchives\b|\bchives\b.*\b(go away|goodbye|bye)\b/.test(q)){hideOf('c');return true}
+  if(/\b(talk|chat|speak|discuss|debate)\b.*\b(kenji|each other|you two|you three|all of you|everyone)\b|\b(you two|you three|you all|you both|both of you|all of you)\b.*\b(talk|chat|speak)\b/.test(q)){
     const t=q.match(/\babout\s+(.+)$/);duetStart(t?t[1].replace(/[?.!]+$/,''):'');return true;
   }
   return false;
 }
-$('atlb').onclick=()=>AT.on?atlasHide():atlasIntro();
+$('atlb').onclick=()=>AT.on?hideOf('a'):introOf('a');
+$('cvb').onclick=()=>CV.on?hideOf('c'):introOf('c');
 $('duetb').onclick=()=>duetOn?duetStop():duetStart('');
 </script>
 </body>
-  </html>
+</html>
+ 
